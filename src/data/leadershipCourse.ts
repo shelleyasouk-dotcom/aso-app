@@ -906,7 +906,7 @@ export const LEADERSHIP_COURSE: LeadershipCourse = {
           bullets: [
             '"That sounds great — let me pass that on to our team, they\'ll be in touch" is always the right answer',
             'Never quote a price, a start date, or promise a new club yourself',
-            'Pass school-level enquiries to your Area Lead so they reach the Acquisition Lead',
+            'Pass school-level enquiries to your Senior Lead so they reach the Acquisition Lead',
             'A funded (Pupil Premium) place is for a family who is genuinely struggling to pay — point them to the school office or ASO office to ask, never arrange it yourself',
           ],
         },
@@ -938,11 +938,11 @@ export const LEADERSHIP_COURSE: LeadershipCourse = {
           options: [
             'Promise to start one yourself next term',
             'Quote them a price on the spot to secure it',
-            'Thank them, and pass the enquiry on to your Area Lead',
+            'Thank them, and pass the enquiry on to your Senior Lead',
             'Tell them to contact ClassForKids directly',
           ],
           correct: 2,
-          explanation: 'Growth opportunities go through your Area Lead to the Acquisition Lead — who can check staffing, viability, and the launch calendar before anything is promised.',
+          explanation: 'Growth opportunities go through your Senior Lead to the Acquisition Lead — who can check staffing, viability, and the launch calendar before anything is promised.',
         },
         {
           question: 'Why does your day-to-day conduct matter commercially, not just for safety?',
