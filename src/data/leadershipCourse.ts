@@ -857,5 +857,116 @@ export const LEADERSHIP_COURSE: LeadershipCourse = {
         },
       ],
     },
+    {
+      id: 'business',
+      number: 8,
+      title: 'Representing the Business',
+      subtitle: 'Bookings, renewals, reputation, and spotting growth',
+      emoji: '📈',
+      gradient: 'from-indigo-700 to-indigo-600',
+      accent: 'text-indigo-200',
+      cardBg: 'bg-indigo-50',
+      cardBorder: 'border-indigo-200',
+      cardText: 'text-indigo-800',
+      duration: '11 mins',
+      passThreshold: 3,
+      sections: [
+        {
+          heading: 'Why This Matters to You',
+          body: 'ASO only exists because clubs run, parents book, and schools renew. Every session you deliver is also a commercial moment — it decides whether a family rebooks, whether a school keeps us next year, and whether your own job is secure. Understanding this is part of being a Lead Coach, not a separate job.',
+          bullets: [
+            'No bookings means no club, no coaches, and no sessions to deliver',
+            'A great session is the best marketing ASO has — better than any email',
+            'You do not need to sell anything — you need to deliver well and flag what you notice',
+          ],
+        },
+        {
+          heading: 'Protecting and Growing Bookings',
+          body: 'Parents book and pay through ClassForKids, in blocks, with a closing date. If a child\'s booking lapses between blocks, that is a lost place — and lost places add up to a club that is no longer viable.',
+          bullets: [
+            'Remind families the new block is open a week or two before it starts — a simple mention at pickup works',
+            'If a parent says they forgot to book, direct them to ClassForKids straight away — do not take cash or promise a free week',
+            'Never arrange payment, discounts, or refunds yourself — everything goes through ClassForKids or the office',
+            'If a child stops coming without explanation, mention it in your session report so the office can follow up',
+          ],
+        },
+        {
+          heading: 'You Are the Face of ASO to the School',
+          body: 'The school\'s Acquisition Lead or Operations Manager built the relationship that got your club started — but you are who the school actually sees every week. How you show up decides whether that relationship survives.',
+          bullets: [
+            'Arrive on time, every time — a school judges the whole company by this one thing',
+            'Tell the school office early about any change: a different coach, a cancelled session, equipment needed',
+            'Be the professional a school wants to keep recommending to other schools',
+            'A school that trusts you is more likely to agree a longer block, a second day, or a founding place for a new area',
+          ],
+        },
+        {
+          heading: 'Spotting Growth — and Knowing When to Pass It On',
+          body: 'You are often the first person to hear about an opportunity — a sibling at another school, a business manager asking about a second club, a parent who wants more sessions. Noticing it is your job. Deciding on it is not.',
+          bullets: [
+            '"That sounds great — let me pass that on to our team, they\'ll be in touch" is always the right answer',
+            'Never quote a price, a start date, or promise a new club yourself',
+            'Pass school-level enquiries to your Area Lead so they reach the Acquisition Lead',
+            'A funded (Pupil Premium) place is for a family who is genuinely struggling to pay — point them to the school office or ASO office to ask, never arrange it yourself',
+          ],
+        },
+        {
+          heading: 'Protecting ASO\'s Reputation',
+          body: 'Parents now read reviews before they book, and schools talk to each other. One bad experience, handled badly, can undo months of good marketing. One good experience, noticed and thanked, can become a five-star review or a referral to another school.',
+          bullets: [
+            'If a parent is genuinely happy, you can mention they can leave us a review — never ask for one from someone who seems frustrated',
+            'Never discuss another family, another coach, or a complaint with a parent who is not involved',
+            'If something has gone wrong, be honest and calm, and let the office handle the follow-up and any resolution',
+            'Your reputation and ASO\'s reputation are the same thing in a parent\'s eyes',
+          ],
+        },
+      ],
+      quiz: [
+        {
+          question: 'A parent says they forgot to book for the new block but want their child to carry on. What do you do?',
+          options: [
+            'Let them pay you in cash so they don\'t miss a week',
+            'Add the child to your register anyway and sort it out later',
+            'Direct them to book through ClassForKids straight away, and flag the office if they\'re struggling to',
+            'Tell them the place has gone to someone else',
+          ],
+          correct: 2,
+          explanation: 'All bookings and payments go through ClassForKids. Direct them there immediately — never take payment yourself or quietly let a child attend unbooked.',
+        },
+        {
+          question: 'A school\'s business manager mentions they\'d love a club at their other site too. What\'s the right response?',
+          options: [
+            'Promise to start one yourself next term',
+            'Quote them a price on the spot to secure it',
+            'Thank them, and pass the enquiry on to your Area Lead',
+            'Tell them to contact ClassForKids directly',
+          ],
+          correct: 2,
+          explanation: 'Growth opportunities go through your Area Lead to the Acquisition Lead — who can check staffing, viability, and the launch calendar before anything is promised.',
+        },
+        {
+          question: 'Why does your day-to-day conduct matter commercially, not just for safety?',
+          options: [
+            'It doesn\'t — the business side isn\'t a Lead Coach\'s job',
+            'Because schools and parents judge the whole organisation by you — it affects renewals, reviews, and referrals',
+            'Because head office tracks your personal sales figures',
+            'It only matters if a director is watching that session',
+          ],
+          correct: 1,
+          explanation: 'You are the only part of ASO most parents and schools ever actually see. Your professionalism is the brand, whether anyone senior is watching or not.',
+        },
+        {
+          question: 'A parent mentions quietly that they can\'t really afford this block. What should you do?',
+          options: [
+            'Offer them a personal discount to keep the booking',
+            'Let them attend for free without telling anyone',
+            'Explain that ASO has funded places for exactly this situation, and point them to the school or ASO office to ask',
+            'Tell them they\'ll need to stop attending',
+          ],
+          correct: 2,
+          explanation: 'Funded (Pupil Premium) places exist for this. Never arrange anything informally yourself — point the family to the school or office so it\'s set up and tracked properly.',
+        },
+      ],
+    },
   ],
 }

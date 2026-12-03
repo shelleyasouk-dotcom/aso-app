@@ -12,6 +12,7 @@ import {
 import { useAuth } from '../../contexts/AuthContext'
 import { supabase } from '../../lib/supabase'
 import type { AppNotification } from '../../types'
+import { LeadershipCourseNag } from '../LeadershipCourseNag'
 
 interface LayoutProps {
   children: ReactNode
@@ -93,6 +94,8 @@ export function Layout({ children, title, showBack }: LayoutProps) {
           <LogOut size={20} />
         </button>
       </header>
+
+      <LeadershipCourseNag />
 
       {/* Notifications panel */}
       {showNotifs && (
