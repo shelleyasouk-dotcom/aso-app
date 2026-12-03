@@ -5,6 +5,7 @@ import {
   ClipboardCheck, AlertTriangle, LogOut, CalendarX, Timer, MessageSquare,
   Shield, Heart, Star, TrendingUp, CheckCircle, User, BookOpen, Phone, Building2
 } from 'lucide-react'
+import { NewContentBanner } from '../../components/NewContentBanner'
 
 // ─── Shared components ────────────────────────────────────────────────────────
 
@@ -145,6 +146,8 @@ export function HandbookPage() {
       </div>
 
       <div className="px-4 py-5 flex flex-col gap-3 pb-12">
+
+        <NewContentBanner contentKey="handbook" />
 
         {/* Welcome note */}
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm px-4 py-4">

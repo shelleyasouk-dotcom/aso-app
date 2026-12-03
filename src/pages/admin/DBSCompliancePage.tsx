@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
-import { ShieldCheck, ShieldAlert, AlertTriangle, CheckCircle, Info, Download, Loader2 } from 'lucide-react'
+import { ShieldCheck, ShieldAlert, AlertTriangle, CheckCircle, Info, Download, Loader2, GraduationCap } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { Layout } from '../../components/layout/Layout'
 import { Card } from '../../components/ui/Card'
+import { LEADERSHIP_COURSE } from '../../data/leadershipCourse'
 
 interface StaffRecord {
   id: string
@@ -11,6 +12,8 @@ interface StaffRecord {
   dbs_number: string | null
   dbs_expiry: string | null
   anaphylaxis_completed_at: string | null
+  leadership_modules_done: number
+  leadership_certified_at: string | null
 }
 
 const DBS_REQUIREMENTS: Record<string, { level: 'enhanced_barred' | 'enhanced'; label: string }> = {
@@ -224,7 +227,7 @@ export function DBSCompliancePage() {
 
   useEffect(() => {
     async function load() {
-      const [{ data: profiles }, { data: certs }] = await Promise.all([
+      const [{ data: profiles }, { data: certs }, { data: leadershipCerts }, { data: leadershipProgress }] = await Promise.all([
         supabase.from('profiles')
           .select('id, full_name, role, dbs_number, dbs_expiry')
           .in('role', Object.keys(DBS_REQUIREMENTS))
@@ -232,11 +235,24 @@ export function DBSCompliancePage() {
         supabase.from('course_certificates')
           .select('user_id, completed_at')
           .eq('course_id', 'anaphylaxis_v1'),
+        supabase.from('course_certificates')
+          .select('user_id, completed_at')
+          .eq('course_id', 'leadership_v1'),
+        supabase.from('course_progress')
+          .select('user_id, module_id')
+          .eq('course_id', 'leadership_v1'),
       ])
       const certMap = new Map((certs ?? []).map((c: any) => [c.user_id, c.completed_at]))
+      const leadershipCertMap = new Map((leadershipCerts ?? []).map((c: any) => [c.user_id, c.completed_at]))
+      const leadershipModuleCount = new Map<string, number>()
+      for (const row of (leadershipProgress ?? []) as { user_id: string; module_id: string }[]) {
+        leadershipModuleCount.set(row.user_id, (leadershipModuleCount.get(row.user_id) ?? 0) + 1)
+      }
       setStaff((profiles ?? []).map((p: any) => ({
         ...p,
         anaphylaxis_completed_at: certMap.get(p.id) ?? null,
+        leadership_modules_done: leadershipModuleCount.get(p.id) ?? 0,
+        leadership_certified_at: leadershipCertMap.get(p.id) ?? null,
       })))
       setLoading(false)
     }
@@ -381,6 +397,22 @@ export function DBSCompliancePage() {
                       {ana === 'missing' && <><ShieldAlert size={13} className="text-red-500" /><span className="text-xs font-semibold text-red-700">Not completed</span></>}
                     </div>
                   </div>
+
+                  {/* Leadership Course row — Lead Coaches only */}
+                  {s.role === 'lead_coach' && (
+                    <div className="flex items-center justify-between py-2 border-t border-gray-50">
+                      <span className="text-xs text-gray-500">Leadership Course</span>
+                      <div className="flex items-center gap-1.5">
+                        {s.leadership_certified_at ? (
+                          <><CheckCircle size={13} className="text-green-500" /><span className="text-xs font-semibold text-green-700">Certified · {fmtDate(s.leadership_certified_at)}</span></>
+                        ) : s.leadership_modules_done > 0 ? (
+                          <><GraduationCap size={13} className="text-amber-500" /><span className="text-xs font-semibold text-amber-700">In progress · {s.leadership_modules_done}/{LEADERSHIP_COURSE.modules.length} modules</span></>
+                        ) : (
+                          <><GraduationCap size={13} className="text-red-500" /><span className="text-xs font-semibold text-red-700">Not started</span></>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </Card>
               )
             })
@@ -390,6 +422,7 @@ export function DBSCompliancePage() {
         <div className="px-4 flex flex-col gap-1 text-xs text-gray-400">
           <p className="text-center">DBS numbers and expiry dates are entered on each coach's profile. Update them via Staff Admin → Edit.</p>
           <p className="text-center">Anaphylaxis training must be renewed <strong>annually</strong> (ASO policy). Benedict's Law minimum is every 3 years.</p>
+          <p className="text-center">Leadership Course progress shown for Lead Coaches — it does not expire once certified.</p>
         </div>
       </div>
     </Layout>

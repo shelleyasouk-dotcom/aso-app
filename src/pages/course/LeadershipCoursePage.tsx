@@ -5,6 +5,7 @@ import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../contexts/AuthContext'
 import { Layout } from '../../components/layout/Layout'
 import { LEADERSHIP_COURSE } from '../../data/leadershipCourse'
+import { NewContentBanner } from '../../components/NewContentBanner'
 
 export function LeadershipCoursePage() {
   const { profile } = useAuth()
@@ -70,6 +71,8 @@ export function LeadershipCoursePage() {
         </div>
 
         <div className="px-4 flex flex-col gap-3">
+
+          <NewContentBanner contentKey="leadership_course" />
 
           {/* Certificate banner */}
           {certificate ? (

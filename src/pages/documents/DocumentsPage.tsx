@@ -8,6 +8,7 @@ import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Input } from '../../components/ui/Input'
 import type { OrgDocument } from '../../types'
+import { NewContentBadge } from '../../components/NewContentBadge'
 
 const CATEGORIES = ['Policy', 'Handbook', 'Form', 'Training', 'Safeguarding', 'Other']
 const SELECT_CLASS = "w-full px-4 py-3 rounded-xl border border-gray-200 text-base focus:outline-none focus:ring-2 focus:ring-[#1a3a6b]/20 focus:border-[#1a3a6b]"
@@ -303,7 +304,10 @@ export function DocumentsPage() {
             <BookOpen size={20} className="text-white" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-bold text-white text-sm">Coach Work Handbook</p>
+            <div className="flex items-center gap-1.5">
+              <p className="font-bold text-white text-sm">Coach Work Handbook</p>
+              <NewContentBadge contentKey="handbook" />
+            </div>
             <p className="text-white/60 text-xs mt-0.5">All 18 sections · Read in-app</p>
           </div>
           <ChevronRight size={16} className="text-white/40 shrink-0" />

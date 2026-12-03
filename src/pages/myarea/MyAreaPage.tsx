@@ -30,6 +30,7 @@ import { useAuth } from '../../contexts/AuthContext'
 import { Layout } from '../../components/layout/Layout'
 import { Card } from '../../components/ui/Card'
 import { ROLE_LABELS } from '../../lib/roles'
+import { NewContentBadge } from '../../components/NewContentBadge'
 
 interface Tile {
   label: string
@@ -37,6 +38,7 @@ interface Tile {
   icon: React.ElementType
   path: string
   color: string
+  badgeKey?: string
 }
 
 function TileSection({ title, tiles }: { title: string; tiles: Tile[] }) {
@@ -53,7 +55,10 @@ function TileSection({ title, tiles }: { title: string; tiles: Tile[] }) {
                 <Icon size={20} />
               </div>
               <div>
-                <p className="font-semibold text-[#1a3a6b] text-sm leading-tight">{tile.label}</p>
+                <div className="flex items-center gap-1.5">
+                  <p className="font-semibold text-[#1a3a6b] text-sm leading-tight">{tile.label}</p>
+                  {tile.badgeKey && <NewContentBadge contentKey={tile.badgeKey} />}
+                </div>
                 <p className="text-xs text-gray-400 mt-0.5">{tile.description}</p>
               </div>
             </Card>
@@ -108,7 +113,7 @@ export function MyAreaPage() {
     { label: 'Semester Plans', description: 'Plans & feedback by week', icon: BookOpen, path: '/lesson-plans', color: 'bg-[#1a3a6b]/5 text-[#1a3a6b]' },
     { label: 'UKAG Library', description: 'Level 1–6 coaching plans', icon: GraduationCap, path: '/ukag', color: 'bg-violet-50 text-violet-800' },
     { label: 'Awards', description: 'Track UKAG progress', icon: Award, path: '/awards', color: 'bg-green-50 text-green-800' },
-    { label: 'Leadership Course', description: 'Lead Coach certification', icon: Medal, path: '/course/leadership', color: 'bg-yellow-50 text-yellow-700' },
+    { label: 'Leadership Course', description: 'Lead Coach certification', icon: Medal, path: '/course/leadership', color: 'bg-yellow-50 text-yellow-700', badgeKey: 'leadership_course' },
     { label: 'Apparatus CPD', description: 'Floor, Bars, Beam & Vault', icon: Dumbbell, path: '/course/apparatus', color: 'bg-rose-50 text-rose-700' },
     { label: 'Senior Lead Course', description: 'Regional leadership programme', icon: GraduationCap, path: '/course/area-lead', color: 'bg-violet-50 text-violet-700' },
     { label: 'School Coaches', description: 'Staff at your schools', icon: CalendarCheck, path: '/sessions', color: 'bg-teal-50 text-teal-700' },
@@ -121,7 +126,7 @@ export function MyAreaPage() {
     { label: 'Semester Plans', description: 'Plans & feedback by week', icon: BookOpen, path: '/lesson-plans', color: 'bg-[#1a3a6b]/5 text-[#1a3a6b]' },
     { label: 'UKAG Library', description: 'Level 1–6 coaching plans', icon: GraduationCap, path: '/ukag', color: 'bg-violet-50 text-violet-800' },
     { label: 'Awards', description: 'Track UKAG progress', icon: Award, path: '/awards', color: 'bg-green-50 text-green-800' },
-    { label: 'Leadership Course', description: 'Lead Coach certification', icon: Medal, path: '/course/leadership', color: 'bg-yellow-50 text-yellow-700' },
+    { label: 'Leadership Course', description: 'Lead Coach certification', icon: Medal, path: '/course/leadership', color: 'bg-yellow-50 text-yellow-700', badgeKey: 'leadership_course' },
     { label: 'Apparatus CPD', description: 'Floor, Bars, Beam & Vault', icon: Dumbbell, path: '/course/apparatus', color: 'bg-rose-50 text-rose-700' },
     { label: 'Senior Lead Course', description: 'Regional leadership programme', icon: GraduationCap, path: '/course/area-lead', color: 'bg-violet-50 text-violet-700' },
     { label: 'School Coaches', description: 'Staff at your schools', icon: CalendarCheck, path: '/sessions', color: 'bg-teal-50 text-teal-700' },
