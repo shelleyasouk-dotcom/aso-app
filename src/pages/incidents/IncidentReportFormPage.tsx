@@ -196,8 +196,8 @@ export function IncidentReportFormPage() {
 
         {/* Incident Type */}
         <SectionHeading>Type of Report</SectionHeading>
-        <div className="grid grid-cols-3 gap-2">
-          {(['accident', 'incident', 'near_miss'] as const).map(t => (
+        <div className="grid grid-cols-2 gap-2">
+          {(['accident', 'incident', 'near_miss', 'allergic_reaction'] as const).map(t => (
             <button
               key={t}
               type="button"
@@ -208,11 +208,13 @@ export function IncidentReportFormPage() {
                     ? 'bg-red-600 text-white border-red-600'
                     : t === 'incident'
                       ? 'bg-amber-500 text-white border-amber-500'
-                      : 'bg-blue-600 text-white border-blue-600'
+                      : t === 'near_miss'
+                        ? 'bg-blue-600 text-white border-blue-600'
+                        : 'bg-purple-600 text-white border-purple-600'
                   : 'bg-white text-gray-600 border-gray-200'
               }`}
             >
-              {t === 'near_miss' ? 'Near Miss' : t.charAt(0).toUpperCase() + t.slice(1)}
+              {t === 'near_miss' ? 'Near Miss' : t === 'allergic_reaction' ? 'Allergic Reaction' : t.charAt(0).toUpperCase() + t.slice(1)}
             </button>
           ))}
         </div>

@@ -11,6 +11,7 @@ const TYPE_CONFIG = {
   accident: { label: 'Accident', color: 'bg-red-100 text-red-700' },
   incident: { label: 'Incident', color: 'bg-amber-100 text-amber-700' },
   near_miss: { label: 'Near Miss', color: 'bg-blue-100 text-blue-700' },
+  allergic_reaction: { label: 'Allergic Reaction', color: 'bg-purple-100 text-purple-700' },
 }
 
 const STATUS_CONFIG: Record<IncidentStatus, { label: string; color: string }> = {

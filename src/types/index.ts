@@ -607,13 +607,14 @@ export interface ParentBooking {
   club_term?: ClubTerm
 }
 
-export type IncidentType = 'accident' | 'incident' | 'near_miss'
+export type IncidentType = 'accident' | 'incident' | 'near_miss' | 'allergic_reaction'
 export type IncidentStatus = 'draft' | 'submitted' | 'reviewed' | 'closed'
 
 export const INCIDENT_TYPE_LABELS: Record<IncidentType, string> = {
   accident: 'Accident',
   incident: 'Incident',
   near_miss: 'Near Miss',
+  allergic_reaction: 'Allergic Reaction / Anaphylaxis',
 }
 
 export interface IncidentReport {
