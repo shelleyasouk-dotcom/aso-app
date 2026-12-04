@@ -114,19 +114,11 @@ export function SchoolInvoicesPage() {
     setSaving(true)
     setError(null)
 
-    // Cross-reference against what actually happened: count sessions
-    // registered at this school within the term's dates.
-    const { count: sessionsHeld, error: countErr } = await supabase
-      .from('session_registers')
-      .select('*', { count: 'exact', head: true })
-      .eq('school_id', school.id)
-      .gte('session_date', term.start_date)
-      .lte('session_date', term.end_date)
-
-    if (countErr) { setError(countErr.message); setSaving(false); return }
-
+    // No live calendar data to check against (the real schedule lives in
+    // ClassForKids) — expected cost is purely the agreed rate × agreed
+    // weeks for this term, for you to eyeball against the invoice.
     const rate = term.rate ?? school.hire_charge ?? 0
-    const expectedAmount = rate * (sessionsHeld ?? 0)
+    const expectedAmount = term.weeks_confirmed != null ? rate * term.weeks_confirmed : null
 
     let filePath: string | null = null
     if (uploadFile) {
@@ -143,8 +135,6 @@ export function SchoolInvoicesPage() {
       month: monthKeyFrom(term.start_date),
       period_start: term.start_date,
       period_end: term.end_date,
-      sessions_held: sessionsHeld ?? 0,
-      sessions_agreed: term.weeks_confirmed ?? null,
       expected_amount: expectedAmount,
       invoiced_amount: invoiced,
       approved_amount: expectedAmount || invoiced,
@@ -335,7 +325,6 @@ export function SchoolInvoicesPage() {
 
   function renderInvoicePanel(school: School, term: SchoolHireTerm, invoice: SchoolInvoice | undefined) {
     const amountMismatch = invoice && invoice.expected_amount != null && invoice.invoiced_amount !== invoice.expected_amount
-    const sessionsMismatch = invoice && invoice.sessions_agreed != null && invoice.sessions_held != null && invoice.sessions_held !== invoice.sessions_agreed
 
     if (!invoice) {
       return uploadFor === term.id ? (
@@ -350,7 +339,7 @@ export function SchoolInvoicesPage() {
           <div className="flex gap-2">
             <Button variant="secondary" className="flex-1" onClick={() => setUploadFor(null)}>Cancel</Button>
             <Button className="flex-1" disabled={saving || !uploadAmount.trim()} onClick={() => saveUpload(school, term)}>
-              {saving ? 'Checking registers…' : 'Save'}
+              {saving ? 'Saving…' : 'Save'}
             </Button>
           </div>
         </div>
@@ -370,26 +359,16 @@ export function SchoolInvoicesPage() {
             <button onClick={() => viewFile(invoice.file_path!)} className="text-xs font-semibold text-[#1a3a6b] underline">View file</button>
           )}
         </div>
-        {invoice.sessions_held != null && (
+        {invoice.expected_amount != null && (
           <p className="text-xs text-gray-500">
-            Used the hall {invoice.sessions_held} session{invoice.sessions_held !== 1 ? 's' : ''}
-            {invoice.sessions_agreed != null && ` (agreed ${invoice.sessions_agreed})`}
-            {invoice.expected_amount != null && ` → expected ${fmt(invoice.expected_amount)}`}
+            Expected from the agreed term: {fmt(invoice.expected_amount)}
           </p>
-        )}
-        {sessionsMismatch && (
-          <div className="bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 flex items-center gap-2">
-            <AlertTriangle size={14} className="text-amber-500 shrink-0" />
-            <p className="text-xs text-amber-700">
-              {invoice.sessions_held} session{invoice.sessions_held !== 1 ? 's' : ''} held, but {invoice.sessions_agreed} were agreed for this term — check before approving.
-            </p>
-          </div>
         )}
         {amountMismatch && (
           <div className="bg-red-50 border border-red-200 rounded-xl px-3 py-2 flex items-center gap-2">
             <AlertTriangle size={14} className="text-red-500 shrink-0" />
             <p className="text-xs text-red-700">
-              Invoiced {fmt(invoice.invoiced_amount)} ≠ expected {fmt(invoice.expected_amount!)} based on sessions used — check before approving.
+              Invoiced {fmt(invoice.invoiced_amount)} ≠ expected {fmt(invoice.expected_amount!)} based on the agreed rate and weeks — check before approving.
             </p>
           </div>
         )}
@@ -571,7 +550,8 @@ export function SchoolInvoicesPage() {
             <p className="text-sm text-gray-500 -mt-1">
               Set a default rate and bank details for any school that charges ASO for hall hire, then add a hire term for each
               semester (or summer holiday block) you've agreed with them — each with its own days, confirmed weeks and rate if it differs.
-              When you upload an invoice against a term, we check how many sessions were actually registered in that window before you approve it.
+              When you upload an invoice against a term, we work out what it should cost from the rate and weeks you've agreed, so you can
+              check it against what the school's invoiced before approving.
             </p>
             {schools
               .filter(s => !search.trim() || s.name.toLowerCase().includes(search.trim().toLowerCase()))
