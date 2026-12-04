@@ -186,6 +186,13 @@ export function SchoolInvoicesPage() {
     await load()
   }
 
+  async function markPaid(invoice: SchoolInvoice) {
+    await supabase.from('school_invoices').update({
+      status: 'paid', paid_at: new Date().toISOString(),
+    }).eq('id', invoice.id)
+    await load()
+  }
+
   async function queryInvoice(invoice: SchoolInvoice) {
     if (!profile) return
     if (!invoice.notes?.trim() && !confirm('No notes added yet explaining what\'s wrong — mark as queried anyway?')) return
@@ -306,7 +313,7 @@ export function SchoolInvoicesPage() {
                 <div className="text-right shrink-0">
                   <p className="text-xs text-gray-400">Ready to pay</p>
                   <p className="text-xl font-extrabold text-[#1a3a6b]">{fmt(approvedTotal)}</p>
-                  <p className="text-xs text-gray-400">{approvedInvoices.length} invoice{approvedInvoices.length !== 1 ? 's' : ''} approved</p>
+                  <p className="text-xs text-gray-400">{approvedInvoices.length} invoice{approvedInvoices.length !== 1 ? 's' : ''} reviewed</p>
                 </div>
               </div>
               {approvedInvoices.length > 0 && (
@@ -400,7 +407,7 @@ export function SchoolInvoicesPage() {
                             : invoice.status === 'queried' ? 'bg-orange-100 text-orange-700'
                             : 'bg-amber-100 text-amber-700'
                         }`}>
-                          {invoice.status === 'paid' ? 'Paid' : invoice.status === 'approved' ? 'Approved' : invoice.status === 'queried' ? 'Changes requested' : 'Pending review'}
+                          {invoice.status === 'paid' ? 'Paid' : invoice.status === 'approved' ? 'Reviewed' : invoice.status === 'queried' ? 'Changes requested' : 'Pending review'}
                         </span>
                       </div>
 
@@ -458,7 +465,7 @@ export function SchoolInvoicesPage() {
                             <AlertTriangle size={14} /> Request changes
                           </Button>
                           <Button className="flex-1" onClick={() => approveInvoice(invoice)}>
-                            <Check size={14} /> Approve — ready to pay
+                            <Check size={14} /> Review — ready to pay
                           </Button>
                         </div>
                       )}
@@ -475,13 +482,20 @@ export function SchoolInvoicesPage() {
                               Back to pending
                             </Button>
                             <Button className="flex-1" onClick={() => approveInvoice(invoice)}>
-                              <Check size={14} /> Approve — ready to pay
+                              <Check size={14} /> Review — ready to pay
                             </Button>
                           </div>
                         </div>
                       )}
                       {invoice.status === 'approved' && (
-                        <button onClick={() => unapproveInvoice(invoice)} className="text-xs text-gray-400 text-center mt-2 w-full">Undo approval</button>
+                        <div className="flex gap-2 mt-2">
+                          <Button variant="secondary" className="flex-1" onClick={() => unapproveInvoice(invoice)}>
+                            Undo review
+                          </Button>
+                          <Button className="flex-1" onClick={() => markPaid(invoice)}>
+                            <Check size={14} /> Mark as paid
+                          </Button>
+                        </div>
                       )}
                       {invoice.status === 'paid' && (
                         <p className="text-xs text-green-600 font-medium mt-2">
