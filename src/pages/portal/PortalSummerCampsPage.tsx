@@ -7,7 +7,6 @@ import { useSEO } from '../../hooks/useSEO'
 import type { HolidayCamp } from '../../types'
 
 const EMAIL = 'info@activeschool.org.uk'
-const SEPT_PRIORITY_DEADLINE = new Date('2026-07-11T23:59:59')
 const STANDARD_PENCE = 7500
 
 const WEEK_LABELS = ['Week 1', 'Week 2', 'Week 3']
@@ -145,8 +144,8 @@ function VenueCard({ group }: { group: VenueGroup }) {
 
 export function PortalSummerCampsPage() {
   useSEO({
-    title: 'Summer Gymnastics Camps 2026 — Poole, Dorset',
-    description: 'Last chance — ASO Summer GymCamp 2026 at Hamworthy/Twin Sails, Poole. 11–13 August. Ages 4–11, all abilities welcome. UKAG Award Pathway. Book now on ClassForKids.',
+    title: 'Summer Gymnastics Camps — Active School',
+    description: 'ASO Summer GymCamps. Ages 4–11, all abilities welcome. UKAG Award Pathway. See current dates and venues and book on ClassForKids.',
     url: 'https://www.activeschool.org.uk/portal/summer-camps',
   })
   const [camps, setCamps] = useState<HolidayCamp[]>([])
@@ -167,9 +166,12 @@ export function PortalSummerCampsPage() {
       })
   }, [])
 
-  const isSeptPriority = new Date() < SEPT_PRIORITY_DEADLINE
   const venues = groupByVenue(camps)
   const totalOpen = camps.filter(c => !c.is_full).length
+  const cityList = [...new Set(venues.map(v => v.city).filter(Boolean))]
+  const sortedDates = camps.map(c => c.start_date).sort()
+  const earliestDate = sortedDates[0]
+  const latestDate = camps.map(c => c.end_date).sort().slice(-1)[0]
 
   return (
     <PortalLayout>
@@ -179,20 +181,21 @@ export function PortalSummerCampsPage() {
         <div className="max-w-3xl mx-auto text-center">
           <div className="text-6xl mb-4">☀️</div>
           <div className="inline-flex items-center gap-2 bg-white/30 text-[#7c3c00] text-sm font-extrabold px-4 py-1.5 rounded-full mb-5 uppercase tracking-wide">
-            Summer 2026 · Final Gymnastics Camp
-          </div>
-          <div className="inline-flex items-center gap-1.5 bg-red-600 text-white text-[10px] font-extrabold px-3 py-1.5 rounded-full mb-3 uppercase tracking-wide">
-            🔔 Last Chance — Limited Places Remaining
+            Summer Gymnastics Camps
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-[#1a3a6b] mb-4 leading-tight">
-            ASO Summer<br />GymCamp 2026
+            ASO Summer<br />GymCamps
           </h1>
           <p className="text-[#7c3c00] text-base leading-relaxed mb-2 max-w-xl mx-auto">
-            One last camp remaining — <strong>Hamworthy / Twin Sails, Poole, Dorset</strong>. Open to all children aged 4–11 — no school connection required.
+            {cityList.length > 0
+              ? <>Running at <strong>{cityList.join(', ')}</strong>. Open to all children aged 4–11 — no school connection required.</>
+              : 'Open to all children aged 4–11 — no school connection required.'}
           </p>
-          <p className="text-[#7c3c00]/80 font-semibold text-sm mb-8">
-            📅 11–13 August 2026 &nbsp;·&nbsp; 🕘 9:15am – 12:15pm &nbsp;·&nbsp; Tuesday to Thursday
-          </p>
+          {earliestDate && (
+            <p className="text-[#7c3c00]/80 font-semibold text-sm mb-8">
+              📅 {fmtShortDate(earliestDate)}{latestDate && latestDate !== earliestDate ? ` – ${fmtShortDate(latestDate)}` : ''} &nbsp;·&nbsp; 🕘 9:15am – 12:15pm
+            </p>
+          )}
           {totalOpen > 0 && (
             <button
               onClick={() => document.getElementById('venues')?.scrollIntoView({ behavior: 'smooth' })}
@@ -211,20 +214,7 @@ export function PortalSummerCampsPage() {
             <Tag size={15} className="text-[#1a3a6b]" />
             <p className="text-xs font-extrabold text-[#1a3a6b] uppercase tracking-wider">Discount Codes — use at checkout on ClassForKids</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-
-            {/* Priority September classes */}
-            {isSeptPriority && (
-              <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4">
-                <p className="text-[10px] font-extrabold text-blue-700 uppercase tracking-wide mb-1">Priority September Classes</p>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="font-extrabold text-blue-800 text-xl tracking-widest bg-blue-100 px-3 py-1 rounded-xl">BGF467</span>
-                </div>
-                <p className="text-xs text-blue-700 leading-snug">Book your September 2026 class early and get priority access</p>
-                <p className="text-[10px] text-blue-600 mt-1.5">Expires 11 July 2026</p>
-              </div>
-            )}
-
+          <div className="max-w-sm mx-auto sm:mx-0">
             {/* Sibling discount */}
             <div className="bg-purple-50 border border-purple-200 rounded-2xl p-4">
               <p className="text-[10px] font-extrabold text-purple-700 uppercase tracking-wide mb-1">Sibling Discount</p>
@@ -234,7 +224,6 @@ export function PortalSummerCampsPage() {
               <p className="text-xs text-purple-700 leading-snug">Booking 2 or more children? Get 5% off — applied automatically at checkout</p>
               <p className="text-[10px] text-purple-600 mt-1.5">No code needed</p>
             </div>
-
           </div>
         </div>
       </section>
@@ -281,9 +270,9 @@ export function PortalSummerCampsPage() {
       {/* Venue booking grid */}
       <section id="venues" className="bg-gray-50 py-12 px-4">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2 text-center">Last Remaining Camp</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2 text-center">Choose Your Venue &amp; Week</h2>
           <p className="text-gray-500 text-sm text-center mb-8">
-            Hamworthy / Twin Sails, Poole — 11–13 August, 9:15am–12:15pm. Book securely through ClassForKids.
+            9:15am–12:15pm, Tuesday to Thursday. Book securely through ClassForKids.
           </p>
 
           {loading ? (
@@ -294,7 +283,7 @@ export function PortalSummerCampsPage() {
             <div className="text-center py-12">
               <p className="text-gray-500 text-sm mb-4">Camps will appear here once published — check back soon!</p>
               <a
-                href={`mailto:${EMAIL}?subject=Summer Camp 2026 Enquiry`}
+                href={`mailto:${EMAIL}?subject=Summer Camp Enquiry`}
                 className="inline-flex items-center gap-2 bg-[#1a3a6b] text-white font-semibold text-sm px-5 py-2.5 rounded-xl hover:bg-[#142f58] transition-colors"
               >
                 <Mail size={14} /> Register Interest
@@ -372,8 +361,8 @@ export function PortalSummerCampsPage() {
           {[
             { q: 'Who can attend?', a: "Any child aged 4–11. Our camp is open to all — you don't need to be enrolled at an ASO partner school." },
             { q: 'Is there a sibling discount?', a: 'Yes — book 2 or more children and 5% is automatically taken off at checkout. No code needed.' },
-            { q: 'What are the camp dates?', a: 'Tuesday 11 – Thursday 13 August 2026, 9:15am–12:15pm. This is our final camp of the summer — places are very limited.' },
-            { q: 'Where is the camp?', a: 'Hamworthy / Twin Sails schools, Poole, Dorset. Full venue details will be confirmed on booking.' },
+            { q: 'What are the camp dates?', a: 'Tuesday to Thursday, 9:15am–12:15pm. See the venue list above for exact dates at each location — these change throughout the summer.' },
+            { q: 'Where is the camp?', a: 'See the venue list above for current locations. Full venue details are confirmed on booking.' },
             { q: 'How do I book?', a: 'Click "Book Now" below. This takes you to our ClassForKids page where you can create an account and pay securely online.' },
             { q: 'What if we need to cancel?', a: 'Email us as soon as possible. We\'ll do our best to issue a credit for a future term or venue.' },
             { q: 'Do children need any prior gymnastics experience?', a: 'Not at all. We start from Level 1 and coaches group children by ability. Complete beginners are very welcome.' },
@@ -423,7 +412,7 @@ export function PortalSummerCampsPage() {
                 Booking opens very soon. Get in touch and we'll notify you the moment places go live.
               </p>
               <a
-                href={`mailto:${EMAIL}?subject=Summer Camp 2026 — Please Keep Me Updated`}
+                href={`mailto:${EMAIL}?subject=Summer Camp — Please Keep Me Updated`}
                 className="inline-flex items-center gap-2 bg-[#f5c518] text-[#1a3a6b] font-bold px-8 py-3 rounded-xl hover:bg-yellow-400 transition-colors"
               >
                 <Mail size={16} /> Register Interest

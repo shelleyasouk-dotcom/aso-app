@@ -26,6 +26,10 @@ import { AwardsPage } from './pages/awards/AwardsPage'
 import { ChildSkillsPage } from './pages/awards/ChildSkillsPage'
 import { AdminPage } from './pages/admin/AdminPage'
 import { SchoolsAdminPage } from './pages/admin/SchoolsAdminPage'
+import { RegistersPage } from './pages/registers/RegistersPage'
+import { NewRegisterPage } from './pages/registers/NewRegisterPage'
+import { ViewRegisterPage } from './pages/registers/ViewRegisterPage'
+import { ImportRegisterPage } from './pages/registers/ImportRegisterPage'
 import { StaffAdminPage } from './pages/admin/StaffAdminPage'
 import { DBSCompliancePage } from './pages/admin/DBSCompliancePage'
 import { ChildrenAdminPage } from './pages/admin/ChildrenAdminPage'
@@ -195,6 +199,26 @@ export default function App() {
           <Route path="/sessions" element={
             <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead', 'senior_lead_coach', 'lead_coach']}>
               <SessionsPage />
+            </ProtectedRoute>
+          } />
+          <Route path="/registers" element={
+            <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead', 'senior_lead_coach', 'lead_coach']}>
+              <RegistersPage />
+            </ProtectedRoute>
+          } />
+          <Route path="/registers/new" element={
+            <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead', 'senior_lead_coach', 'lead_coach']}>
+              <NewRegisterPage />
+            </ProtectedRoute>
+          } />
+          <Route path="/registers/import" element={
+            <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead', 'senior_lead_coach', 'lead_coach']}>
+              <ImportRegisterPage />
+            </ProtectedRoute>
+          } />
+          <Route path="/registers/:id" element={
+            <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead', 'senior_lead_coach', 'lead_coach']}>
+              <ViewRegisterPage />
             </ProtectedRoute>
           } />
           <Route path="/lesson-plans" element={
