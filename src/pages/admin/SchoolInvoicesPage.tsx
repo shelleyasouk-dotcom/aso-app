@@ -1,12 +1,24 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Download, Check, AlertTriangle, FileText, Landmark, Trash2, X, Plus } from 'lucide-react'
-import { supabase } from '../../lib/supabase'
+import { Download, Check, AlertTriangle, FileText, Landmark, Trash2, X, Plus, Sparkles } from 'lucide-react'
+import { supabase, supabaseUrl, supabaseAnonKey } from '../../lib/supabase'
 import { useAuth } from '../../contexts/AuthContext'
 import { Layout } from '../../components/layout/Layout'
 import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Input } from '../../components/ui/Input'
 import type { School, SchoolInvoice } from '../../types'
+
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      const result = reader.result as string
+      resolve(result.split(',')[1] ?? '')
+    }
+    reader.onerror = reject
+    reader.readAsDataURL(file)
+  })
+}
 
 function fmt(p: number) {
   return `£${p.toFixed(2)}`
@@ -51,6 +63,8 @@ export function SchoolInvoicesPage() {
   const [newAgreed, setNewAgreed] = useState('')
   const [newFile, setNewFile] = useState<File | null>(null)
   const [newNotes, setNewNotes] = useState('')
+  const [extracting, setExtracting] = useState(false)
+  const [extractError, setExtractError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -84,6 +98,37 @@ export function SchoolInvoicesPage() {
     setNewFile(null)
     setNewNotes('')
     setError(null)
+    setExtractError(null)
+  }
+
+  async function handleFileSelected(file: File | null) {
+    setNewFile(file)
+    setExtractError(null)
+    if (!file) return
+    if (file.type !== 'application/pdf' && !file.type.startsWith('image/')) return // can't read other file types yet
+
+    setExtracting(true)
+    try {
+      const { data: { session } } = await supabase.auth.getSession()
+      if (!session) throw new Error('Not logged in')
+      const fileBase64 = await fileToBase64(file)
+      const res = await fetch(`${supabaseUrl}/functions/v1/extract-invoice`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}`, apikey: supabaseAnonKey },
+        body: JSON.stringify({ fileBase64, mediaType: file.type }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Could not read the invoice')
+      if (data.period_label) setNewPeriodLabel(data.period_label)
+      if (data.amount_charged != null) setNewCharged(String(data.amount_charged))
+      if (!data.period_label && data.amount_charged == null) {
+        setExtractError("Couldn't read the period or amount from this file — fill them in yourself below.")
+      }
+    } catch (err) {
+      setExtractError(err instanceof Error ? err.message : 'Could not read the invoice — fill the fields in yourself below.')
+    } finally {
+      setExtracting(false)
+    }
   }
 
   async function saveNew() {
@@ -291,18 +336,36 @@ export function SchoolInvoicesPage() {
                       {schools.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
                     </select>
                   </div>
-                  <Input label="Term / period (optional)" placeholder="e.g. Autumn Term 2026" value={newPeriodLabel} onChange={e => setNewPeriodLabel(e.target.value)} />
+
+                  <div className="flex flex-col gap-1">
+                    <label className="text-sm font-semibold text-gray-700">Invoice file</label>
+                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => handleFileSelected(e.target.files?.[0] ?? null)} className="text-sm" />
+                    <p className="text-xs text-gray-400">Upload the invoice and we'll try to read the period and amount off it for you.</p>
+                  </div>
+
+                  {extracting && (
+                    <div className="flex items-center gap-2 bg-blue-50 border border-blue-100 rounded-xl px-3 py-2.5">
+                      <Sparkles size={14} className="text-blue-500 shrink-0" />
+                      <p className="text-xs text-blue-700">Reading the invoice…</p>
+                    </div>
+                  )}
+                  {!extracting && extractError && (
+                    <p className="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">{extractError}</p>
+                  )}
+                  {!extracting && newFile && !extractError && (newPeriodLabel || newCharged) && (
+                    <p className="text-xs text-green-600 bg-green-50 border border-green-200 rounded-xl px-3 py-2">
+                      Read from the invoice — check these are right before saving.
+                    </p>
+                  )}
+
+                  <Input label="Term / period" placeholder="e.g. Autumn Term 2026" value={newPeriodLabel} onChange={e => setNewPeriodLabel(e.target.value)} />
                   <Input label="Amount charged by the school (£)" type="number" step="0.01" value={newCharged} onChange={e => setNewCharged(e.target.value)} />
                   <Input label="Amount actually agreed / delivered (£)" type="number" step="0.01" value={newAgreed} onChange={e => setNewAgreed(e.target.value)} />
-                  <div className="flex flex-col gap-1">
-                    <label className="text-sm font-semibold text-gray-700">Invoice file (optional)</label>
-                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => setNewFile(e.target.files?.[0] ?? null)} className="text-sm" />
-                  </div>
                   <Input label="Notes (optional)" value={newNotes} onChange={e => setNewNotes(e.target.value)} />
                   {error && <p className="text-xs text-red-600">{error}</p>}
                   <div className="flex gap-2">
                     <Button variant="secondary" className="flex-1" onClick={() => setShowNew(false)}>Cancel</Button>
-                    <Button className="flex-1" disabled={saving || !newSchoolId || !newCharged.trim() || !newAgreed.trim()} onClick={saveNew}>
+                    <Button className="flex-1" disabled={saving || extracting || !newSchoolId || !newCharged.trim() || !newAgreed.trim()} onClick={saveNew}>
                       {saving ? 'Saving…' : 'Save'}
                     </Button>
                   </div>
