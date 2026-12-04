@@ -166,9 +166,10 @@ export interface SchoolInvoice {
   id: string
   school_id: string
   hire_term_id: string | null
-  month: string // 'YYYY-MM' — derived from period_start, kept for the bank export filename
+  month: string // 'YYYY-MM' — kept for the bank export filename
   period_start: string | null
   period_end: string | null
+  period_label: string | null
   expected_amount: number | null
   sessions_held: number | null
   sessions_agreed: number | null

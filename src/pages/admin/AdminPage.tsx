@@ -195,7 +195,7 @@ export function AdminPage() {
             },
             {
               label: 'School Invoices',
-              description: 'Check hall hire invoices against expected charges, then export to Starling',
+              description: 'Upload school invoices, check and approve them, then export to Starling',
               icon: FileCheck2,
               path: '/admin/school-invoices',
               color: 'bg-cyan-50 text-cyan-700',
