@@ -63,7 +63,6 @@ import { SchoolRegisterPage } from './pages/school/SchoolRegisterPage'
 import { SchoolClubInfoPage } from './pages/school/SchoolClubInfoPage'
 import { SchoolSafeguardingPage } from './pages/school/SchoolSafeguardingPage'
 import { SchoolImpactReportsPage } from './pages/school/SchoolImpactReportsPage'
-import { SchoolFacilityPage } from './pages/school/SchoolFacilityPage'
 import { SchoolDocumentsPage } from './pages/school/SchoolDocumentsPage'
 import { SchoolInfoFormPage } from './pages/school/SchoolInfoFormPage'
 import { SchoolPoliciesPage } from './pages/school/SchoolPoliciesPage'
@@ -448,9 +447,6 @@ export default function App() {
           } />
           <Route path="/school-portal/reports" element={
             <ProtectedRoute><SchoolImpactReportsPage /></ProtectedRoute>
-          } />
-          <Route path="/school-portal/facility" element={
-            <ProtectedRoute><SchoolFacilityPage /></ProtectedRoute>
           } />
           <Route path="/school-portal/documents" element={
             <ProtectedRoute><SchoolDocumentsPage /></ProtectedRoute>

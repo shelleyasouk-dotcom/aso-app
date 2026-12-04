@@ -144,6 +144,13 @@ export function AdminPage() {
               path: '/admin/schools',
               color: 'bg-blue-50 text-[#1a3a6b]',
             }] : []),
+            {
+              label: 'DBS Compliance',
+              description: 'DBS and Anaphylaxis training status for every coach',
+              icon: ShieldAlert,
+              path: '/admin/dbs-compliance',
+              color: 'bg-rose-50 text-rose-700',
+            },
           ]}
         />
 

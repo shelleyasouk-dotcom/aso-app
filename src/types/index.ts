@@ -493,23 +493,6 @@ export interface CrmInteraction {
   staff?: Profile
 }
 
-export interface FacilityAssessment {
-  id: string
-  school_id: string
-  submitted_by: string | null
-  submitted_at: string
-  space_description: string | null
-  space_size: string | null
-  availability_notes: string | null
-  changing_facilities: string | null
-  welfare_facilities: string | null
-  storage_available: boolean | null
-  storage_notes: string | null
-  existing_equipment: string | null
-  additional_info: string | null
-  created_at: string
-}
-
 export interface ImpactReport {
   id: string
   school_id: string
