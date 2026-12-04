@@ -33,7 +33,6 @@ import { ImportRegisterPage } from './pages/registers/ImportRegisterPage'
 import { StaffAdminPage } from './pages/admin/StaffAdminPage'
 import { DBSCompliancePage } from './pages/admin/DBSCompliancePage'
 import { ChildrenAdminPage } from './pages/admin/ChildrenAdminPage'
-import { BulkImportPage } from './pages/admin/BulkImportPage'
 import { AreaSchoolsPage } from './pages/admin/AreaSchoolsPage'
 import { AnnouncementsAdminPage } from './pages/admin/AnnouncementsAdminPage'
 import { ChangePasswordPage } from './pages/profile/ChangePasswordPage'
@@ -67,7 +66,6 @@ import { SchoolDocumentsPage } from './pages/school/SchoolDocumentsPage'
 import { SchoolInfoFormPage } from './pages/school/SchoolInfoFormPage'
 import { SchoolPoliciesPage } from './pages/school/SchoolPoliciesPage'
 import { SchoolPortalAdminPage } from './pages/admin/SchoolPortalAdminPage'
-import { PupilImportPage } from './pages/admin/PupilImportPage'
 import { IncidentReportFormPage } from './pages/incidents/IncidentReportFormPage'
 import { IncidentReportsPage } from './pages/incidents/IncidentReportsPage'
 import { IncidentReportDetailPage } from './pages/incidents/IncidentReportDetailPage'
@@ -253,11 +251,6 @@ export default function App() {
           <Route path="/admin/children" element={
             <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead']}>
               <ChildrenAdminPage />
-            </ProtectedRoute>
-          } />
-          <Route path="/admin/bulk-import" element={
-            <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead']}>
-              <BulkImportPage />
             </ProtectedRoute>
           } />
           <Route path="/admin/area-schools" element={
@@ -468,11 +461,6 @@ export default function App() {
           } />
 
           {/* Admin: school portal view */}
-          <Route path="/admin/import-pupils" element={
-            <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead']}>
-              <PupilImportPage />
-            </ProtectedRoute>
-          } />
           <Route path="/admin/school-portal/:id" element={
             <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead']}>
               <SchoolPortalAdminPage />
