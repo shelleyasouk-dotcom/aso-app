@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
-import { Plus, Trash2, FileText, FolderOpen, Eye, Download, X, Lock, User, IdCard, ScrollText, CheckCircle2, ChevronDown, ArrowLeft } from 'lucide-react'
+import { Plus, Trash2, FileText, FolderOpen, Eye, Download, X, Lock, User, IdCard, ScrollText, CheckCircle2, ChevronDown, ArrowLeft, Sparkles } from 'lucide-react'
 import { useParams, useLocation, useNavigate } from 'react-router-dom'
-import { supabase } from '../../lib/supabase'
+import { supabase, supabaseUrl, supabaseAnonKey } from '../../lib/supabase'
 import { useAuth } from '../../contexts/AuthContext'
 import { Layout } from '../../components/layout/Layout'
 import { Button } from '../../components/ui/Button'
@@ -10,6 +10,18 @@ import { Input, Select } from '../../components/ui/Input'
 import { ROLE_LABELS } from '../../lib/roles'
 import { useLocalDraft } from '../../hooks/useLocalDraft'
 import type { Profile, CoachCertificate, StaffDocument, OnboardingDocCategory, StaffPersonal, StaffEmployment, ContractType, PayFrequency } from '../../types'
+
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      const result = reader.result as string
+      resolve(result.split(',')[1] ?? '')
+    }
+    reader.onerror = reject
+    reader.readAsDataURL(file)
+  })
+}
 
 // ─── Date helpers ──────────────────────────────────────────────────────────
 
@@ -263,6 +275,8 @@ export function CoachProfilePage() {
   const [certFile, setCertFile] = useState<File | null>(null)
   const [uploadingCert, setUploadingCert] = useState(false)
   const [certError, setCertError] = useState<string | null>(null)
+  const [extractingCert, setExtractingCert] = useState(false)
+  const [certExtractNote, setCertExtractNote] = useState<string | null>(null)
 
   // Onboarding docs
   const [docs, setDocs] = useState<StaffDocument[]>([])
@@ -471,6 +485,41 @@ export function CoachProfilePage() {
     setSaving(false)
   }
 
+  async function handleCertFileSelected(file: File | null) {
+    setCertFile(file)
+    setCertExtractNote(null)
+    if (!file) return
+    if (file.type !== 'application/pdf' && !file.type.startsWith('image/')) return
+
+    setExtractingCert(true)
+    try {
+      const { data: { session } } = await supabase.auth.getSession()
+      if (!session) throw new Error('Not logged in')
+      const fileBase64 = await fileToBase64(file)
+      const res = await fetch(`${supabaseUrl}/functions/v1/extract-certificate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}`, apikey: supabaseAnonKey },
+        body: JSON.stringify({ fileBase64, mediaType: file.type }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Could not read the certificate')
+      setCertForm(prev => ({
+        title: prev.title.trim() ? prev.title : (data.title || prev.title),
+        issued_date: data.issued_date || prev.issued_date,
+        expiry_date: data.expiry_date || prev.expiry_date,
+      }))
+      if (data.title || data.issued_date || data.expiry_date) {
+        setCertExtractNote('Read from the certificate — check these are right before saving.')
+      } else {
+        setCertExtractNote("Couldn't read the details from this file — fill them in yourself below.")
+      }
+    } catch (err) {
+      setCertExtractNote(err instanceof Error ? err.message : "Couldn't read the certificate — fill the fields in yourself below.")
+    } finally {
+      setExtractingCert(false)
+    }
+  }
+
   async function addCert() {
     if (!targetId || !certForm.title.trim()) return
     setUploadingCert(true)
@@ -497,6 +546,7 @@ export function CoachProfilePage() {
     if (data) setCerts(prev => [data, ...prev])
     setCertForm({ title: '', issued_date: '', expiry_date: '' })
     setCertFile(null)
+    setCertExtractNote(null)
     setAddingCert(false)
     setUploadingCert(false)
   }
@@ -985,20 +1035,31 @@ export function CoachProfilePage() {
               {addingCert && (
                 <div className="flex flex-col gap-3 mb-4 pb-4 border-b border-gray-100">
                   {certError && <p className="text-sm text-red-600 bg-red-50 rounded-xl px-3 py-2">{certError}</p>}
-                  <Input label="Certificate Title *" placeholder="e.g. UKAG Gymnastics L2" value={certForm.title} onChange={e => setCertForm({ ...certForm, title: e.target.value })} />
-                  <Input label="Date of Issue" type="date" value={certForm.issued_date} onChange={e => setCertForm({ ...certForm, issued_date: e.target.value })} />
-                  <Input label="Expiry Date (if applicable)" type="date" value={certForm.expiry_date} onChange={e => setCertForm({ ...certForm, expiry_date: e.target.value })} />
                   <div className="flex flex-col gap-1">
-                    <label className="text-xs font-semibold text-gray-700">Upload Certificate file (optional)</label>
+                    <label className="text-xs font-semibold text-gray-700">Upload Certificate file</label>
                     <label className="w-full flex items-center gap-3 px-4 py-3 rounded-xl border-2 border-dashed border-gray-200 text-gray-500 hover:border-[#1a3a6b] transition-colors cursor-pointer">
-                      <input type="file" className="hidden" onChange={e => setCertFile(e.target.files?.[0] ?? null)} />
+                      <input type="file" className="hidden" onChange={e => handleCertFileSelected(e.target.files?.[0] ?? null)} />
                       <FileText size={16} />
-                      <span className="text-sm">{certFile ? certFile.name : 'Tap to attach PDF or image…'}</span>
+                      <span className="text-sm">{certFile ? certFile.name : 'Tap to attach PDF or image, e.g. DBS, First Aid, Safeguarding, Anaphylaxis…'}</span>
                     </label>
                   </div>
+                  {extractingCert && (
+                    <div className="flex items-center gap-2 bg-blue-50 border border-blue-100 rounded-xl px-3 py-2.5">
+                      <Sparkles size={14} className="text-blue-500 shrink-0" />
+                      <p className="text-xs text-blue-700">Reading the certificate…</p>
+                    </div>
+                  )}
+                  {!extractingCert && certExtractNote && (
+                    <p className={`text-xs rounded-xl px-3 py-2 ${certExtractNote.startsWith('Read from') ? 'text-green-600 bg-green-50 border border-green-200' : 'text-amber-600 bg-amber-50 border border-amber-200'}`}>
+                      {certExtractNote}
+                    </p>
+                  )}
+                  <Input label="Certificate Title *" placeholder="e.g. DBS Certificate, First Aid, Safeguarding, Anaphylaxis Training" value={certForm.title} onChange={e => setCertForm({ ...certForm, title: e.target.value })} />
+                  <Input label="Date of Issue" type="date" value={certForm.issued_date} onChange={e => setCertForm({ ...certForm, issued_date: e.target.value })} />
+                  <Input label="Expiry Date (if applicable)" type="date" value={certForm.expiry_date} onChange={e => setCertForm({ ...certForm, expiry_date: e.target.value })} />
                   <div className="flex gap-2">
-                    <Button variant="secondary" className="flex-1" onClick={() => { setAddingCert(false); setCertForm({ title: '', issued_date: '', expiry_date: '' }); setCertFile(null); setCertError(null) }}>Cancel</Button>
-                    <Button className="flex-1" onClick={addCert} disabled={uploadingCert || !certForm.title.trim()}>{uploadingCert ? 'Saving…' : 'Add Certificate'}</Button>
+                    <Button variant="secondary" className="flex-1" onClick={() => { setAddingCert(false); setCertForm({ title: '', issued_date: '', expiry_date: '' }); setCertFile(null); setCertError(null); setCertExtractNote(null) }}>Cancel</Button>
+                    <Button className="flex-1" onClick={addCert} disabled={uploadingCert || extractingCert || !certForm.title.trim()}>{uploadingCert ? 'Saving…' : 'Add Certificate'}</Button>
                   </div>
                 </div>
               )}
