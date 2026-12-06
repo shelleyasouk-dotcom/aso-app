@@ -150,7 +150,30 @@ export function LeadCoachReviewPage() {
       }, { onConflict: 'review_id,school_id' })
     }
 
-    if (markSubmitted) setStatus('submitted')
+    if (markSubmitted) {
+      setStatus('submitted')
+
+      const { data: managers } = await supabase
+        .from('profiles')
+        .select('id')
+        .in('role', ['director', 'operations_manager', 'area_lead'])
+
+      const flagNote = flags.flag_safety_concern || flags.flag_low_confidence || flags.flag_considering_leaving || flags.flag_wants_meeting
+        ? ' — flagged for your attention'
+        : ''
+
+      const notifs = (managers ?? [])
+        .filter((m: { id: string }) => m.id !== profile.id)
+        .map((m: { id: string }) => ({
+          user_id: m.id,
+          type: 'lead_coach_review',
+          title: 'Termly review submitted',
+          body: `${profile.full_name} submitted their termly review${flagNote}`,
+          related_id: id,
+        }))
+
+      if (notifs.length > 0) await supabase.from('notifications').insert(notifs)
+    }
     setSavedAt(new Date())
     setSaving(false)
   }
