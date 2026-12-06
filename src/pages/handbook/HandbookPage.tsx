@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import {
   ChevronDown, ChevronUp, ArrowLeft, Users, ClipboardList, Clock, MapPin,
   ClipboardCheck, AlertTriangle, LogOut, CalendarX, Timer, MessageSquare,
-  Shield, Heart, Star, TrendingUp, CheckCircle, User, BookOpen, Phone, Building2
+  Shield, Heart, Star, TrendingUp, CheckCircle, BookOpen, Phone, Building2, DoorOpen
 } from 'lucide-react'
 import { NewContentBanner } from '../../components/NewContentBanner'
 
@@ -132,7 +132,7 @@ export function HandbookPage() {
           <ArrowLeft size={16} /> Back
         </button>
         <h1 className="text-2xl font-bold text-white">Coach Work Handbook</h1>
-        <p className="text-white/60 text-sm mt-1">Version 2.0 · September 2026 · Confidential — For Coaches Only</p>
+        <p className="text-white/60 text-sm mt-1">Version 2.2 · December 2026 · Confidential — For Coaches Only</p>
         {/* Values strip */}
         <div className="flex gap-2 mt-4 overflow-x-auto pb-1">
           {['Fun', 'Safety', 'Inclusion', 'Development', 'Professionalism'].map((v, i) => (
@@ -155,7 +155,7 @@ export function HandbookPage() {
             You're now part of the Active School Org coaching team. This handbook tells you everything you need to know about working with us — how sessions run, what's expected of you, how to get paid, and what to do when things don't go to plan.
           </p>
           <p className="text-sm font-bold text-[#1a3a6b] mt-3">Read it fully. Keep it. Refer back to it.</p>
-          <p className="text-xs text-gray-500 mt-2">If something isn't covered here, ask your Lead Coach or Senior Lead before making a decision. Never guess when it comes to safety or safeguarding.</p>
+          <p className="text-xs text-gray-500 mt-2">If something isn't covered here, ask your Lead Coach or Area Lead before making a decision. Never guess when it comes to safety or safeguarding.</p>
         </div>
 
         {/* Section 1 */}
@@ -174,11 +174,12 @@ export function HandbookPage() {
         <Section icon={Users} title="Section 2 — Your Role" subtitle="4 roles, one pathway">
           <p className="text-sm text-gray-700 pt-2">There are four coach roles at ASO. Every coach starts somewhere and can progress through the pathway.</p>
           <div className="flex flex-col gap-2 mt-2">
-            <RoleRow role="Junior Coach" age="13–16" pay="£10 per session" desc="Assist under supervision. Equipment, engagement, stickers, games." />
-            <RoleRow role="Assistant Coach" age="16–18" pay="£15 per session" desc="Support small groups, lead warm-ups, assist Lead Coach." />
-            <RoleRow role="Lead Coach" age="18+" pay="£30 per session" desc="Run the full session. Responsible for safety, register, team, and school relationship." />
-            <RoleRow role="Senior Lead" age="18+" pay="Agreed rate" desc="Oversee multiple schools, manage coaches, quality assurance." />
+            <RoleRow role="Junior Coach" age="13–16" pay="See your offer letter" desc="Assist under supervision. Equipment, engagement, stickers, games." />
+            <RoleRow role="Assistant Coach" age="16–18" pay="See your offer letter" desc="Support small groups, lead warm-ups, assist Lead Coach." />
+            <RoleRow role="Lead Coach" age="18+" pay="See your offer letter" desc="Run the full session. Responsible for safety, register, team, and school relationship." />
+            <RoleRow role="Area Lead" age="18+" pay="See your offer letter" desc="Oversee multiple schools, manage coaches, quality assurance. Deputy DSL for the area." />
           </div>
+          <Note text="Your pay rate is set out in your offer letter. Pay rates are never shared in group chats, rotas, or shared documents." />
           <Warn text="You are responsible for knowing your role and staying within it. If you are an Assistant Coach, you do not run a session alone. If you are a Junior Coach, you do not manage behaviour independently." />
         </Section>
 
@@ -193,15 +194,17 @@ export function HandbookPage() {
             'Photo ID provided (passport or driving licence)',
             'Signed the Coach Code of Conduct',
             'Received and read this handbook',
-            'Completed the Allergy Awareness & Anaphylaxis Emergency Response course (new for Sept 2026 — see Section 7.5)',
+            'Completed the Allergy Awareness & Anaphylaxis Emergency Response course (see Section 7.5)',
             'Completed ASO onboarding training',
             'Added to the staff WhatsApp group',
             'Attended one shadow session',
-            'Signed off by your Lead Coach or Senior Lead',
+            'Know your first-contact Area Lead and your backup Area Lead',
+            'Told the Operations Manager about any other coaching or children’s activity work you do (see Section 18.7)',
+            'Signed off by your Lead Coach or Area Lead',
           ].map(item => <Bullet key={item} text={item} />)}
           <SubHeading text="Lead Coaches Only — Additional Requirement" />
           <Bullet text="Valid Paediatric First Aid certificate uploaded" />
-          <Warn text="You may not attend a session independently until every item above is ticked and confirmed by your Senior Lead." />
+          <Warn text="You may not attend a session independently until every item above is ticked and confirmed by your Area Lead." />
         </Section>
 
         {/* Section 4 */}
@@ -241,13 +244,14 @@ export function HandbookPage() {
           <Note text="You must arrive no later than 10 minutes before the session starts. For a 3:00pm session, that means arriving at school by 2:50pm." />
           <SubHeading text="Step-by-Step Arrival Process" />
           <Step n={1} text="Sign in at school reception — bring your ID lanyard" />
-          <Step n={2} text="Follow the school's visitor procedure (some schools require you to wait for an escort)" />
-          <Step n={3} text="Go directly to the hall — do not enter classrooms or corridors without permission" />
-          <Step n={4} text="Check the space: floor surface, equipment condition, exit routes, toilet access" />
-          <Step n={5} text="Complete the Daily Risk Assessment (paper or digital form)" />
-          <Step n={6} text="Set up equipment according to that week's station rotation" />
-          <Step n={7} text="Be ready and positioned at the hall entrance when children arrive" />
-          <Warn text="If something is wrong with the space (wet floor, damaged equipment, no supervision possible) — do not start the session. Call your Lead Coach or Senior Lead immediately." />
+          <Step n={2} text="Clock in for the session" />
+          <Step n={3} text="Follow the school's visitor procedure (some schools require you to wait for an escort)" />
+          <Step n={4} text="Go directly to the hall — do not enter classrooms or corridors without permission" />
+          <Step n={5} text="Check the space: floor surface, equipment condition, exit routes, toilet access" />
+          <Step n={6} text="Complete the Daily Risk Assessment (paper or digital form)" />
+          <Step n={7} text="Set up equipment according to that week's station rotation" />
+          <Step n={8} text="Be ready and positioned at the hall entrance when children arrive" />
+          <Warn text="If something is wrong with the space (wet floor, damaged equipment, no supervision possible) — do not start the session. Call your Lead Coach or Area Lead immediately." />
         </Section>
 
         {/* Section 6 */}
@@ -258,12 +262,12 @@ export function HandbookPage() {
           <Step n={2} text="Mark every child present or absent by name" />
           <Step n={3} text="Note any late arrivals and the time they arrived" />
           <Step n={4} text="Note any early collections and who collected the child" />
-          <Step n={5} text="Submit the register to the Operations Manager or your Senior Lead within 24 hours of the session" />
+          <Step n={5} text="Submit the register to your Area Lead or the Operations Manager within 24 hours of the session" />
           <SubHeading text="If a Child Arrives Who Is Not on the Register" />
           <Bullet text="Do not turn them away" />
-          <Bullet text="Contact your Senior Lead immediately" />
+          <Bullet text="Contact your Area Lead immediately" />
           <Bullet text="Record their name, time of arrival, and who brought them" />
-          <Bullet text="Do not allow them to participate until you have confirmation from the Senior Lead" />
+          <Bullet text="Do not allow them to participate until you have confirmation from the Area Lead" />
         </Section>
 
         {/* Section 7 */}
@@ -281,7 +285,7 @@ export function HandbookPage() {
           <Bullet text="The medical bag must remain courtside and within reach at all times" />
           <Bullet text="It must never be locked away, left in a kit bag, or kept in another room" />
           <Bullet text="If a child needs their epi-pen or medication during the session — use it and call 999 immediately" />
-          <Bullet text="Then notify the Senior Lead and parent without delay" />
+          <Bullet text="Then notify the Area Lead and parent without delay" />
           <Bullet text="Record the incident on the Incident Report Form the same day" />
           <SubHeading text="7.3 End of Session — Medical Check Out" />
           <Step n={1} text="Ensure any epi-pens or medication are returned directly to the parent or guardian" />
@@ -302,7 +306,7 @@ export function HandbookPage() {
             </div>
           ))}
           <SubHeading text="7.5 Allergy Awareness & Anaphylaxis Training" />
-          <Info text="New for September 2026. Government guidance on allergy safety in schools was updated for September 2026 — this is now part of your mandatory compliance, alongside DBS and Safeguarding. It does not replace 7.1–7.4 above, it sits alongside them." />
+          <Info text="Government guidance on allergy safety in schools was updated for September 2026 — this is part of your mandatory compliance, alongside DBS and Safeguarding. It does not replace 7.1–7.4 above, it sits alongside them." />
           <p className="text-sm text-gray-700 pt-1">All coaches working directly with children must complete the Allergy Awareness & Anaphylaxis Emergency Response course before their first session of the year, and annually after that. This is tracked on your compliance profile in the app, the same way as your DBS and Safeguarding training.</p>
           <SubHeading text="Before Your First Session at Each School" />
           <p className="text-sm text-gray-700">In addition to the checks in 7.1, you must be able to confirm:</p>
@@ -318,7 +322,7 @@ export function HandbookPage() {
           <Bullet text="Difficulty breathing, wheezing, or a tight-feeling throat" />
           <Bullet text="Vomiting, stomach cramps, or sudden severe symptoms after eating or contact with a known allergen" />
           <Bullet text="Dizziness, collapse, or loss of consciousness" />
-          <Warn text="If you suspect anaphylaxis: use the child's adrenaline auto-injector immediately if prescribed and available, call 999 straight away, and stay with the child. Then notify your Senior Lead and the child's parent/guardian without delay, and inform the school." />
+          <Warn text="If you suspect anaphylaxis: use the child's adrenaline auto-injector immediately if prescribed and available, call 999 straight away, and stay with the child. Then notify your Area Lead and the child's parent/guardian without delay, and inform the school." />
           <SubHeading text="Practical AAI Familiarisation" />
           <p className="text-sm text-gray-700">As part of your training, you will also complete hands-on familiarisation with an adrenaline auto-injector trainer device. This is recorded separately on your compliance profile from the online course — completing the online course alone is not sufficient.</p>
           <SubHeading text="Reporting an Allergic Reaction or Near Miss" />
@@ -327,7 +331,7 @@ export function HandbookPage() {
           <p className="text-sm text-gray-700">Everything in 7.5 about knowing where medication is and what to do applies just as much to other medical conditions as it does to allergies. Before every session, check the register for all medical conditions, not only allergies — and make sure you know where a child's inhaler, epilepsy medication, or diabetes supplies are kept, in the same way you would for an EpiPen.</p>
           <Bullet text="Follow the child's Individual Healthcare Plan where one exists" />
           <Bullet text="If a child needs their prescribed emergency medication, help them use it if you are briefed and authorised to, and call 999 if they don't respond to it, if you're unsure, or if the situation seems serious" />
-          <Bullet text="Notify your Senior Lead and the child's parent as soon as possible, and inform the school" />
+          <Bullet text="Notify your Area Lead and the child's parent as soon as possible, and inform the school" />
           <SubHeading text="7.7 Common Mistakes to Avoid" />
           <Bullet text="Assuming you know a child's allergies from memory — always check the register" />
           <Bullet text="Leaving the medical bag in a kit bag or cupboard during the session" />
@@ -338,7 +342,7 @@ export function HandbookPage() {
           <SubHeading text="7.8 Escalation" />
           {[
             { situation: "Child's medication is missing at session start", action: 'Call parent immediately. Do not start session without it.' },
-            { situation: 'Child has a reaction during session', action: 'Use epi-pen if prescribed. Call 999. Call Senior Lead. Call parent.' },
+            { situation: 'Child has a reaction during session', action: 'Use epi-pen if prescribed. Call 999. Call Area Lead. Call parent.' },
             { situation: "Unsure about a child's allergy", action: 'Ask the parent before the session. Do not guess.' },
             { situation: 'Snack situation is unclear', action: 'Default to no snacks in the hall. Always the safer option.' },
             { situation: 'Any medical incident occurs', action: 'Complete Incident Report Form the same day.' },
@@ -369,7 +373,7 @@ export function HandbookPage() {
           <Bullet text="Only release a child to the pre-confirmed alternative collector" />
           <Bullet text="If someone arrives to collect a child who is not their own and it has not been pre-confirmed — do not release the child" />
           <Bullet text="Stay calm and polite: explain that you need to verify the arrangement before the child can leave" />
-          <Bullet text="Call your Senior Lead immediately" />
+          <Bullet text="Call your Area Lead immediately" />
           <Bullet text="Log any unconfirmed collection attempts on the Incident Report Form the same day" />
           <Warn text="No child leaves with anyone not on their contact list or pre-confirmed in writing by the Operations Manager. No exceptions." />
 
@@ -379,11 +383,11 @@ export function HandbookPage() {
           <Step n={2} text="Check the register for the parent's emergency contact number" />
           <Step n={3} text="Call the parent or guardian directly" />
           <Step n={4} text="If no answer, call the secondary contact immediately" />
-          <Step n={5} text="If still no answer after two attempts — call your Senior Lead straight away" />
+          <Step n={5} text="If still no answer after two attempts — call your Area Lead straight away. If they don't answer, call your backup Area Lead" />
           <Step n={6} text="Do not take the child off the premises under any circumstances" />
           <Step n={7} text="Do not hand the child to anyone not on their contact list" />
           <Step n={8} text="Log the full incident on the Incident Report Form the same day" />
-          <Warn text="You must escalate to your Senior Lead if a child has not been collected and you cannot reach the parent. Do not wait. Do not handle this alone for more than 15 minutes without escalating." />
+          <Warn text="You must escalate to your Area Lead if a child has not been collected and you cannot reach the parent. Do not wait. Do not handle this alone for more than 15 minutes without escalating." />
 
           <SubHeading text="What Good Looks Like" />
           <Bullet text="Every child is handed over individually to a named, confirmed adult" />
@@ -397,29 +401,29 @@ export function HandbookPage() {
           <Warn text="This is the most important section for keeping the business running. Texting someone at 2pm is not acceptable. Last-minute no-shows damage the school relationship and let children down." />
           <SubHeading text="The Cover Escalation Chain" />
           <div className="bg-[#1a3a6b] rounded-xl px-4 py-3 mt-1">
-            <p className="text-white text-sm font-bold text-center">YOU → LEAD COACH → AREA LEAD → NAIMA (Admin)</p>
-            <p className="text-white/60 text-xs text-center mt-1">The founder is not in this chain. Do not contact the founder directly about cover.</p>
+            <p className="text-white text-sm font-bold text-center">YOU → LEAD COACH → AREA LEAD → BACKUP AREA LEAD → OPERATIONS MANAGER</p>
+            <p className="text-white/60 text-xs text-center mt-1">The Founder & CEO is not in this chain. Do not contact the Founder & CEO about cover.</p>
           </div>
           <SubHeading text="If You Are Unwell or Cannot Attend" />
-          <Step n={1} text="Contact your Lead Coach by phone call or voice note — not text — as early as possible" />
-          <Step n={2} text="This must happen before 9:00am on the day of the session" />
-          <Step n={3} text="Your Lead Coach will attempt to find cover from the coaching team" />
-          <Step n={4} text="If no cover is found within one hour, the Lead Coach contacts the Senior Lead" />
-          <Step n={5} text="The Senior Lead contacts the Operations Manager if still unresolved by 12:00pm" />
+          <Step n={1} text="Contact your Lead Coach by phone call or voice note — not text — before 9:00am on the day of the session" />
+          <Step n={2} text="Your Lead Coach contacts coaches in the area to find cover, within 1 hour of your report" />
+          <Step n={3} text="If no cover is found, the Lead Coach contacts their Area Lead by 10:00am" />
+          <Step n={4} text="If the Area Lead is unreachable, the Lead Coach contacts the backup Area Lead within 15 minutes" />
+          <Step n={5} text="If still unresolved, the Area Lead escalates to the Operations Manager by 12:00pm" />
           <Step n={6} text="The Operations Manager will inform the school and parents if the session cannot go ahead" />
-          <Note text="If you cannot reach your Lead Coach within 30 minutes, go directly to the Senior Lead." />
           <SubHeading text="Rules Around Absence" />
           <Bullet text="One unplanned absence per term is understandable — life happens" />
-          <Bullet text="Two or more unplanned absences in a term will trigger a review with your Senior Lead" />
+          <Bullet text="Two or more unplanned absences in a term will trigger a review with your Area Lead" />
           <Bullet text="Three or more may result in removal from the rota" />
           <Bullet text="If you know in advance you cannot attend, give a minimum of 7 days' notice" />
-          <Bullet text="Planned absences must be logged with your Lead Coach and Senior Lead in writing" />
+          <Bullet text="Planned absences must be logged with your Lead Coach and Area Lead in writing" />
         </Section>
 
         {/* Section 10 */}
         <Section icon={Timer} title="Section 10 — Logging Your Hours" subtitle="Submit by 5th, paid by 15th">
           <p className="text-sm text-gray-700 pt-2">All coaches must log their hours accurately. This is how you get paid correctly and on time.</p>
-          <Info text="Current system: Monthly Timesheet Template (moving to online logging in 2026). Templates are available from the Operations Manager or your Senior Lead." />
+          <Bullet text="Clock in and out of every session. Your Area Lead checks these records every week" />
+          <Bullet text="Complete your monthly timesheet using the template from your Area Lead" />
           <SubHeading text="What to Include on Every Timesheet" />
           <Bullet text="Your full name" />
           <Bullet text="School name" />
@@ -427,14 +431,15 @@ export function HandbookPage() {
           <Bullet text="Session type (club / cover / camp / CPD)" />
           <Bullet text="Your role that session (Lead / Assistant / Junior)" />
           <Bullet text="Total sessions worked" />
+          <Bullet text="Any approved mileage or expenses" />
           <div className="flex flex-col gap-2 mt-2">
             <div className="bg-[#f4f6f9] rounded-xl px-3 py-2.5 flex items-center justify-between">
               <p className="text-sm font-semibold text-gray-700">5th of each month</p>
-              <p className="text-xs text-[#1a3a6b]">Submit timesheet to the Operations Manager</p>
+              <p className="text-xs text-[#1a3a6b]">Submit your completed timesheet to your Area Lead. They check it against your clock-in records and forward it for payment.</p>
             </div>
             <div className="bg-[#f4f6f9] rounded-xl px-3 py-2.5 flex items-center justify-between">
               <p className="text-sm font-semibold text-gray-700">15th of each month</p>
-              <p className="text-xs text-[#1a3a6b]">Payment by bank transfer</p>
+              <p className="text-xs text-[#1a3a6b]">Payment made via bank transfer</p>
             </div>
           </div>
           <Warn text="Late timesheets may delay your payment. This cannot be overridden — submit on time." />
@@ -452,11 +457,11 @@ export function HandbookPage() {
           <Bullet text="Be polite, professional, and brief" />
           <Bullet text="Do not discuss other children" />
           <Bullet text="Do not make promises about refunds, bookings, or complaints" />
-          <Bullet text="Refer anything beyond a quick question to the Operations Manager or your Lead Coach" />
+          <Bullet text="Refer anything beyond a quick question to your Lead Coach or the Operations Manager. Parents can call 07488 892596" />
           <SubHeading text="With Schools" />
           <Bullet text="Always sign in at reception" />
           <Bullet text="Be respectful of the school environment — you are a guest" />
-          <Bullet text="If a teacher raises a concern, listen, thank them, and report it to your Senior Lead the same day" />
+          <Bullet text="If a teacher raises a concern, listen, thank them, and report it to your Area Lead the same day" />
           <Bullet text="Do not make commitments on behalf of ASO to school staff" />
           <SubHeading text="On WhatsApp" />
           <Bullet text="The staff WhatsApp group is for work communication only" />
@@ -465,18 +470,19 @@ export function HandbookPage() {
           <SubHeading text="11.4 Confidentiality & Data Protection" />
           <Bullet text="Don't discuss a child's medical, safeguarding, or personal information in the staff group chat, or with anyone who doesn't need to know" />
           <Bullet text="Keep registers and paperwork containing personal information out of sight — don't leave them lying around or photograph them on a personal device" />
-          <Bullet text="If you lose a device, document, or send information to the wrong person, tell your Senior Lead the same day, even if you're not sure it's serious enough to mention" />
+          <Bullet text="If you lose a device, document, or send information to the wrong person, tell your Area Lead the same day, even if you're not sure it's serious enough to mention" />
         </Section>
 
         {/* Section 12 */}
         <Section icon={Clock} title="Section 12 — Late Pickup Protocol" subtitle="Child not collected after 15 minutes">
           <p className="text-sm text-gray-700 pt-2">See Section 8.3 for the full step-by-step process. This section is the quick escalation summary.</p>
-          <Warn text="Never leave a child unattended. Never take a child off the school premises. When in doubt, call the Senior Lead immediately — do not wait." />
+          <Warn text="Never leave a child unattended. Never take a child off the school premises. When in doubt, call the Area Lead immediately — do not wait." />
           {[
             { situation: '15 mins after session ends', action: 'Stay with child. Check register. Call parent.' },
             { situation: 'No answer from parent', action: 'Call secondary contact immediately.' },
-            { situation: 'No answer from secondary contact', action: 'Call Senior Lead straight away.' },
-            { situation: 'Senior Lead unavailable', action: 'Call the Operations Manager directly.' },
+            { situation: 'No answer from secondary contact', action: 'Call your Area Lead straight away.' },
+            { situation: 'Area Lead unavailable', action: 'Call your backup Area Lead.' },
+            { situation: 'Backup Area Lead unavailable', action: 'Call the Operations Manager directly.' },
             { situation: 'Any outcome', action: 'Complete Incident Report Form the same day.' },
           ].map(row => (
             <div key={row.situation} className="bg-[#f4f6f9] rounded-xl px-3 py-2.5 flex flex-col gap-0.5">
@@ -487,7 +493,7 @@ export function HandbookPage() {
         </Section>
 
         {/* Section 13 */}
-        <Section icon={Shield} title="Section 13 — Safeguarding & Photography" subtitle="Every coach's responsibility, every session · Updated June 2026">
+        <Section icon={Shield} title="Section 13 — Safeguarding" subtitle="Every coach's responsibility, every session">
           <Warn text="Safeguarding is not optional. It is not someone else's job. It is every coach's responsibility, every session, without exception." />
           <SubHeading text="The Basics — Always" />
           <Bullet text="Never be alone with a child in a closed space" />
@@ -499,74 +505,28 @@ export function HandbookPage() {
           <Step n={2} text="Listen carefully and let them speak" />
           <Step n={3} text="Do not promise confidentiality" />
           <Step n={4} text="As soon as the session ends, write down exactly what was said — word for word" />
-          <Step n={5} text="Report it to your Lead Coach or Senior Lead immediately after the session" />
+          <Step n={5} text="Report it to your Lead Coach or Area Lead immediately after the session" />
           <Step n={6} text="Complete the Safeguarding Concern Form the same day" />
-          <Step n={7} text="The Senior Lead will escalate to the Designated Safeguarding Lead (DSL)" />
-          <Warn text="If a child is in immediate danger — call 999 first. Then notify your Senior Lead." />
-
-          <SubHeading text="13.1 — Allegations & Low-Level Concerns" />
-          <p className="text-sm text-gray-700">An allegation is a report that a member of staff has harmed, or may have harmed, a child. This is reported immediately to your Senior Lead or directly to the DSL — never investigated by you. A low-level concern is something that doesn't meet that threshold but doesn't sit right — for example, a colleague being overly familiar with one particular child. Report it anyway. You are not accusing anyone of anything by raising it, and a pattern of small things can matter even where no single incident is serious.</p>
-
-          <SubHeading text="13.2 — Child-on-Child Safeguarding" />
-          <p className="text-sm text-gray-700">Bullying, physical harm, or inappropriate behaviour between children is taken exactly as seriously as anything involving an adult. Step in to keep children safe in the moment, then report it to your Lead Coach or Senior Lead the same day. Don't wave it away as "kids being kids" without thinking about whether it needs a proper safeguarding response.</p>
-
-          <SubHeading text="13.3 — Photography & Images" />
-          <Info text="Updated June 2026 — all staff must read and acknowledge this section." />
-          <p className="text-sm text-gray-700 pt-1">Parents give photo consent at enrolment covering ASO marketing and social media. All staff can see a child's consent status in the register. Check before taking any photos — ask your Lead Coach or Senior Lead if unsure.</p>
-          <Warn text="Lead Coaches only may take photographs at sessions. Assistant Coaches and Junior Coaches do not take photos — on any device, at any time." />
-
-          <SubHeading text="Before You Take Any Photo (3 checks)" />
-          <Step n={1} text="Confirm with your Senior Lead that photography is approved for this session" />
-          <Step n={2} text="Check consent status for every child — ask your Lead Coach or Senior Lead if unsure" />
-          <Step n={3} text="Make sure no child without consent will appear in any shot — reposition the group if needed" />
-
-          <SubHeading text="What Makes a Safe Photo" />
-          <div className="grid grid-cols-2 gap-2 mt-1">
-            <div className="bg-green-50 border border-green-200 rounded-xl px-3 py-2.5">
-              <p className="text-xs font-bold text-green-700 mb-1.5">✅ Good</p>
-              <div className="flex flex-col gap-1">
-                {['Action shot — skill being performed', 'Child clothed appropriately', 'No school name or badge visible', 'Side-on or from behind', 'Taken in the session space'].map(t => (
-                  <p key={t} className="text-xs text-green-800">• {t}</p>
-                ))}
-              </div>
-            </div>
-            <div className="bg-red-50 border border-red-200 rounded-xl px-3 py-2.5">
-              <p className="text-xs font-bold text-red-700 mb-1.5">❌ Not acceptable</p>
-              <div className="flex flex-col gap-1">
-                {["Close-up of a child's face", 'School uniform name visible', 'Child adjusting clothing', 'Corridor, changing area, or toilet', 'Child unaware photo is being taken'].map(t => (
-                  <p key={t} className="text-xs text-red-800">• {t}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <SubHeading text="Never (zero exceptions)" />
-          {['Store photos of children in your personal camera roll long-term', 'Share photos in personal WhatsApp chats or on your own social media', 'Send photos directly to parents — even if they ask', 'Upload photos to any AI tool or editing app'].map(t => (
-            <Warn key={t} text={t} />
-          ))}
-
-          <SubHeading text="Device Rules" />
-          <Bullet text="Use the ASO Coaching App — that is the approved method." />
-          <Bullet text="If your Senior Lead has given written approval to use your personal phone for a specific session:" />
-          <Note text="Disable auto-sync to iCloud / Google Photos before the session · Transfer to ASO secure storage within 24 hours · Delete from personal device immediately after — no exceptions" />
-
-          <SubHeading text="If a Parent Asks for Photos" />
-          <Note text="Say: 'I'll pass that on — our team will be able to help.' Then tell your Senior Lead. Do not share anything directly." />
-
-          <SubHeading text="If Something Goes Wrong" />
-          <Bullet text="Lost or stolen device — tell your Senior Lead the same day; they will notify the DSL; complete an Incident Report on the app" />
-          <Bullet text="Photo taken of wrong child — delete it immediately from all devices; tell your Lead Coach or Senior Lead the same day; do not share it" />
-          <Bullet text="Someone else taking photos that concern you — do not confront them; report to your Senior Lead after the session; if a child is at immediate risk — tell school staff and call 999" />
-          <Note text="You will not get into trouble for raising a concern in good faith. You will get into trouble for saying nothing." />
-
-          <SubHeading text="13.4 — Physical Contact & Spotting" />
-          <p className="text-sm text-gray-700">Spotting and hands-on support to teach a skill safely is a normal, necessary part of gymnastics coaching — you don't need special permission to spot a child in line with your training. Keep contact limited to what the skill needs, explain what you're doing where practical ("I'm going to help steady your hips so you land safely"), and do it in the open, where others can see. If a child asks you to stop a particular kind of contact, stop immediately and find another way, unless stopping would create an immediate safety risk — in which case, do only what's necessary to keep them safe, then explain afterwards and tell your Lead Coach the same day.</p>
-          <Warn text="Physical contact is never used to manage behaviour. If you ever feel you need to physically intervene to keep a child, another child, or yourself safe, that is a last resort only — report it to your Lead Coach and Senior Lead the same day." />
+          <Step n={7} text="The Area Lead (Deputy DSL) will escalate to the Designated Safeguarding Lead (DSL)" />
+          <Warn text="If a child is in immediate danger — call 999 first. Then notify your Area Lead." />
 
           <SubHeading text="Key Safeguarding Contacts" />
+          <ContactCard role="Your Area Lead (Deputy DSL)" contact="Your first contact for any safeguarding concern — number on your area contact sheet" />
           <ContactCard role="Designated Safeguarding Lead (DSL)" contact="safeguarding@activeschool.org.uk" />
-          <ContactCard role="National Safeguarding Lead" contact="Shelley Wood — 07814 899151" />
           <ContactCard role="Emergency" contact="999" />
+
+          <SubHeading text="Allegations & Low-Level Concerns" />
+          <p className="text-sm text-gray-700">An allegation is a report that a member of staff has harmed, or may have harmed, a child. This is reported immediately to your Area Lead or directly to the DSL — never investigated by you. A low-level concern is something that doesn't meet that threshold but doesn't sit right — for example, a colleague being overly familiar with one particular child. Report it anyway. You are not accusing anyone of anything by raising it, and a pattern of small things can matter even where no single incident is serious.</p>
+
+          <SubHeading text="Child-on-Child Safeguarding" />
+          <p className="text-sm text-gray-700">Bullying, physical harm, or inappropriate behaviour between children is taken exactly as seriously as anything involving an adult. Step in to keep children safe in the moment, then report it to your Lead Coach or Area Lead the same day. Don't wave it away as "kids being kids" without thinking about whether it needs a proper safeguarding response.</p>
+
+          <SubHeading text="Physical Contact & Spotting" />
+          <p className="text-sm text-gray-700">Spotting and hands-on support to teach a skill safely is a normal, necessary part of gymnastics coaching — you don't need special permission to spot a child in line with your training. Keep contact limited to what the skill needs, explain what you're doing where practical ("I'm going to help steady your hips so you land safely"), and do it in the open, where others can see. If a child asks you to stop a particular kind of contact, stop immediately and find another way, unless stopping would create an immediate safety risk — in which case, do only what's necessary to keep them safe, then explain afterwards and tell your Lead Coach the same day.</p>
+          <Warn text="Physical contact is never used to manage behaviour. If you ever feel you need to physically intervene to keep a child, another child, or yourself safe, that is a last resort only — report it to your Lead Coach and Area Lead the same day." />
+
+          <SubHeading text="Mobile Phones, Photography & Social Media" />
+          <p className="text-sm text-gray-700">Building on the basics above: no coach photographs or films children on a personal device, ever. Marketing or Awards photos are only taken on Active School-approved devices, with consent already confirmed. Never connect with, message, or follow a child on personal social media, and never use personal messaging apps to contact a child directly.</p>
         </Section>
 
         {/* Section 14 */}
@@ -583,10 +543,10 @@ export function HandbookPage() {
           <Bullet text="Medical conditions affecting participation" />
           <SubHeading text="14.2 Before the Session" />
           <Step n={1} text="Check the register and registration notes for any flagged needs or conditions" />
-          <Step n={2} text="If additional needs are noted, speak to your Senior Lead before the session begins" />
-          <Step n={3} text="Your Senior Lead will brief you on any specific adjustments or strategies agreed with the parent" />
+          <Step n={2} text="If additional needs are noted, speak to your Area Lead before the session begins" />
+          <Step n={3} text="Your Area Lead will brief you on any specific adjustments or strategies agreed with the parent" />
           <Step n={4} text="Do not make assumptions — every child is different" />
-          <Note text="If a child arrives and you become aware of additional needs that were not disclosed, note it and report to your Senior Lead the same day." />
+          <Note text="If a child arrives and you become aware of additional needs that were not disclosed, note it and report to your Area Lead the same day." />
           <SubHeading text="14.3 During the Session — How to Support" />
           <Bullet text="Use clear, simple instructions — break tasks into small steps" />
           <Bullet text="Give children extra time to process and respond — do not rush" />
@@ -599,28 +559,28 @@ export function HandbookPage() {
           <Bullet text="One-to-one dedicated support during sessions due to coach-to-child ratios" />
           <Bullet text="Specialist medical or therapeutic interventions" />
           <Bullet text="Personal care support" />
-          <Info text="If a child's needs cannot be safely met within our current structure, the Senior Lead will speak honestly with the parent and explore alternative options." />
+          <Info text="If a child's needs cannot be safely met within our current structure, the Area Lead will speak honestly with the parent and explore alternative options." />
           <SubHeading text="14.5 Parent Attendance — Trial Period (Updated)" />
           <p className="text-sm text-gray-700">In some cases, a parent or carer may attend sessions during a trial period to support their child. This is only permitted where:</p>
           <Bullet text="The parent holds a valid Enhanced DBS certificate (evidence required before first attendance)" />
-          <Bullet text="The arrangement has been agreed in advance by the Senior Lead and confirmed in writing" />
+          <Bullet text="The arrangement has been agreed in advance by the Area Lead and confirmed in writing" />
           <Bullet text="The parent understands they are there to support their child only — not to coach or manage other children" />
-          <Bullet text="The trial period is formally reviewed at the end of each half-term by the Senior Lead" />
-          <Bullet text="The Senior Lead assesses whether the child can progress to attending independently and communicates this to the parent clearly" />
-          <Warn text="Parent attendance is a temporary arrangement. It must be formally agreed, documented, and reviewed. It is not automatic and does not continue indefinitely. If independent attendance is not achievable within the current setup, the Senior Lead will have an honest conversation with the parent about next steps." />
+          <Bullet text="The trial period is formally reviewed at the end of each half-term by the Area Lead" />
+          <Bullet text="The Area Lead assesses whether the child can progress to attending independently and communicates this to the parent clearly" />
+          <Warn text="Parent attendance is a temporary arrangement. It must be formally agreed, documented, and reviewed. It is not automatic and does not continue indefinitely. If independent attendance is not achievable within the current setup, the Area Lead will have an honest conversation with the parent about next steps." />
 
           <SubHeading text="14.6 Recording and Reporting" />
           <Bullet text="Any incidents, adjustments, or concerns relating to a child with additional needs must be recorded on the session notes or Incident Report Form" />
-          <Bullet text="Patterns of difficulty should be reported to the Senior Lead within 24 hours" />
-          <Bullet text="The Senior Lead will liaise with the parent and, where necessary, the school SENCO" />
+          <Bullet text="Patterns of difficulty should be reported to the Area Lead within 24 hours" />
+          <Bullet text="The Area Lead will liaise with the parent and, where necessary, the school SENCO" />
           <Bullet text="Safeguarding concerns follow the same process as Section 13 — report immediately" />
 
           <SubHeading text="14.7 Working with the School's SEND Lead" />
-          <p className="text-sm text-gray-700">Where a school has a SENCO or equivalent, your Senior Lead builds a relationship with them, in the same way they do with the school's DSL for safeguarding. If you think a child would benefit from an adjustment nobody has mentioned to you, raise it with your Senior Lead — they can find out more from the school rather than you guessing.</p>
+          <p className="text-sm text-gray-700">Where a school has a SENCO or equivalent, your Area Lead builds a relationship with them, in the same way they do with the school's DSL for safeguarding. If you think a child would benefit from an adjustment nobody has mentioned to you, raise it with your Area Lead — they can find out more from the school rather than you guessing.</p>
 
           <SubHeading text="14.8 Common Mistakes to Avoid" />
           <Bullet text="Assuming a child's behaviour is intentional when it may be need-related — ask your Lead Coach" />
-          <Bullet text="Making promises to parents about what support you can provide — refer to the Senior Lead" />
+          <Bullet text="Making promises to parents about what support you can provide — refer to the Area Lead" />
           <Bullet text="Ignoring a disclosure or observation because you are unsure what to do — always report it" />
           <Bullet text="Treating a child differently in a way that singles them out in front of peers" />
         </Section>
@@ -629,16 +589,16 @@ export function HandbookPage() {
         <Section icon={Star} title="Section 15 — Uniform and Appearance" subtitle="You represent ASO at every session">
           <p className="text-sm text-gray-700 pt-2">You represent Active School Org at every session. First impressions matter to schools and parents.</p>
           <SubHeading text="You Must Wear" />
-          <Bullet text="ASO branded t-shirt or jumper" />
-          <Bullet text="Plain black or navy sports bottoms — leggings, joggers, or shorts" />
-          <Bullet text="Trainers with good grip — no flat-soled shoes or boots" />
+          <Bullet text="ASO branded t-shirt or hoodie" />
+          <Bullet text="Plain black or navy sports bottoms" />
+          <Bullet text="Trainers with good grip" />
           <Bullet text="Hair tied back" />
-          <Bullet text="No dangly jewellery, loose rings, or long necklaces" />
+          <Bullet text="No dangly jewellery or loose rings" />
           <SubHeading text="You Must Not Wear" />
           <Bullet text="Non-branded hoodies or jackets during sessions" />
           <Bullet text="Casual clothing — jeans, oversized tops, sliders" />
-          <Bullet text="Anything that could catch on equipment or distract from coaching" />
-          <Note text="If your uniform is damaged or lost, report it to your Senior Lead. Do not turn up out of uniform without flagging it first." />
+          <Bullet text="Anything that could catch on equipment" />
+          <Note text="If your uniform is damaged or lost, report it to your Area Lead. Do not turn up out of uniform without flagging it first." />
         </Section>
 
         {/* Section 16 */}
@@ -646,7 +606,7 @@ export function HandbookPage() {
           <p className="text-sm text-gray-700 pt-2">ASO is built on developing young coaches. If you want to grow, we will support you.</p>
           <SubHeading text="The Coach Pathway" />
           <div className="flex items-center gap-1.5 flex-wrap mt-1">
-            {['Junior Coach (13–16)', '→', 'Assistant Coach (16–18)', '→', 'Lead Coach (18+)', '→', 'Senior Lead'].map((item, i) => (
+            {['Junior Coach (13–16)', '→', 'Assistant Coach (16–18)', '→', 'Lead Coach (18+)', '→', 'Area Lead'].map((item, i) => (
               item === '→'
                 ? <span key={i} className="text-gray-400 font-bold text-sm">→</span>
                 : <span key={i} className="bg-[#1a3a6b] text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">{item}</span>
@@ -661,8 +621,8 @@ export function HandbookPage() {
           <Bullet text="Work a minimum of one full term" />
           <Bullet text="Remain on the active rota" />
           <Bullet text="Attend required shadow and CPD sessions" />
-          <Warn text="If you leave before completing your term after receiving free training, you may be invoiced for the full course cost." />
-          <Note text="Termly reviews are conducted by your Senior Lead. These are not disciplinary — they are designed to support your growth and identify your next steps." />
+          <Warn text="If you leave before completing your term after receiving free training, you may be invoiced for the full course cost. See Section 18.4 for how this is handled when you leave." />
+          <Note text="Termly reviews are conducted by your Area Lead. These are not disciplinary — they are designed to support your growth and identify your next steps." />
         </Section>
 
         {/* Section 17 */}
@@ -676,89 +636,141 @@ export function HandbookPage() {
           <Bullet text="Lateness without communication" />
           <Bullet text="Using your phone during sessions (except for the register or an emergency)" />
           <Bullet text="Unprofessional behaviour in front of children, parents, or school staff" />
-          <Bullet text="Ignoring messages from your Lead Coach or Senior Lead" />
+          <Bullet text="Ignoring messages from your Lead Coach or Area Lead" />
           <Bullet text="Sharing session content or children's information without permission" />
           <SubHeading text="If Standards Are Not Met" />
           <Step n={1} text="Informal conversation with your Lead Coach" />
-          <Step n={2} text="Written feedback from the Senior Lead" />
-          <Step n={3} text="Formal warning from the Operations Director" />
+          <Step n={2} text="Written feedback from the Area Lead" />
+          <Step n={3} text="Formal warning from the Operations Manager" />
           <Step n={4} text="Removal from the rota" />
           <Warn text="Serious breaches — including safeguarding violations or aggressive conduct — may result in immediate suspension without going through the steps above." />
         </Section>
 
         {/* Section 18 */}
-        <Section icon={User} title="Section 18 — Lone Working & Busy Sessions" subtitle="Safety · Calm · Positive experience">
-          <Info text="Your priority in every session, regardless of how many coaches are present, is: Safety · Calm · Positive experience for children. Perfect delivery is not required. Confidence, structure, and enjoyment matter most." />
-          <SubHeading text="18.1 If You Are Lone Working" />
-          <p className="text-sm text-gray-700">Lone working is planned for and permitted in certain circumstances. It is not a failure — it is something we prepare for.</p>
+        <Section icon={DoorOpen} title="Section 18 — Leaving Active School UK, Confidentiality and Protection of Business Interests">
+          <p className="text-sm text-gray-700 pt-2">People move on: university, a new job, moving away. That is normal, and we want you to leave on good terms. This section explains what we need from you when you leave, and what we expect from everyone, both while you work with us and afterwards, to protect children's information, our schools and the business.</p>
+          <Note text="This section explains expectations. The legal terms that apply to you are the ones in your own signed agreement with Active School. If you are not sure what your agreement says, ask the Operations Manager." />
+
+          <SubHeading text="18.1 Giving Notice" />
+          <Bullet text="Give notice in writing, by email to operations@activeschool.org.uk, and copy in your Area Lead. A WhatsApp message or a chat at a session is not notice" />
+          <Bullet text="Your notice period is in your agreement. For coaching roles it is at least 2 weeks. Where you can, please give a full half-term (about 6 weeks). It gives us time to find and train someone, so the children at your schools don't miss out" />
+          <Bullet text="The Operations Manager will reply in writing to confirm your notice, your final working date and your last sessions" />
+          <Bullet text="Keep working your sessions as normal, to the same standard, until your final date" />
+          <Bullet text="If something urgent means you can't work your notice, talk to us straight away. We will try to find a way through" />
+
+          <SubHeading text="18.2 Your Exit Conversation" />
+          <p className="text-sm text-gray-700">When you hand in your notice, the Operations Manager will offer you a short, confidential exit conversation. It is optional, but it really helps us.</p>
+          <Bullet text="What it is for: to understand why you are leaving and what we could do better" />
+          <Bullet text="Could you stay? If something could change your mind, such as different schools, more or fewer sessions, or a step up the coaching pathway, tell us. If we can fix it, we will say so" />
+          <Bullet text="Who sees it: what you say stays with the Operations Manager and the Founder & CEO. Reports on why people leave never include names" />
+          <Bullet text="The one exception: if you tell us something about a child's safety, we have to pass it to the Designated Safeguarding Lead" />
+          <p className="text-sm text-gray-700">We also record the main reason people leave, so we can spot patterns and fix them for the coaches who stay.</p>
+
+          <SubHeading text="18.3 Handing Over" />
+          <Bullet text="Help your Area Lead brief your replacement. This might mean them shadowing one of your sessions" />
+          <Bullet text="Pass on what they need to know: hall set-up, where the medical bag and emergency medication are kept, and anything agreed for individual children. Do this in person or through ASO systems, never in personal messages" />
+          <Bullet text="Let us tell the school and parents. Don't announce that you are leaving until the Operations Manager has agreed how and when. Saying goodbye to your groups in your last session is fine once it has been agreed" />
+          <Bullet text="Before your last session, make sure every register, incident report and safeguarding form is submitted, and your final timesheet is ready" />
+          <Bullet text="If you know anything about a child's welfare that hasn't been reported, report it before you go" />
+
+          <SubHeading text="18.4 Kit, Access and Final Pay" />
+          <p className="text-sm font-semibold text-gray-700 pt-1">Returning ASO property</p>
+          <p className="text-sm text-gray-700">By your final working date, return everything that belongs to Active School to your Area Lead, unless you agree a different arrangement with them:</p>
+          <Bullet text="Equipment and the medical bag" />
+          <Bullet text="ID lanyard or badge" />
+          <Bullet text="Any keys, fobs or school passes" />
+          <Bullet text="Paper registers, forms and documents" />
+          <Bullet text="Any ASO kit or uniform you have been asked to return" />
+          <p className="text-sm font-semibold text-gray-700 pt-1">Losing access</p>
+          <Bullet text="Your access to the staff app, staff WhatsApp groups, clock-in system, shared folders and any ASO email will be removed at the end of your final working date" />
+          <Bullet text="Before then, delete any ASO information from your own phone and devices: registers, children's or parents' details, school contacts and ASO documents. There should never be photos of children on a personal device, but if there are, delete them too" />
+          <Bullet text="The Operations Manager may ask you to confirm in writing that you have done this" />
+          <p className="text-sm font-semibold text-gray-700 pt-1">Final pay</p>
+          <Bullet text="Submit your final timesheet by your final working date" />
+          <Bullet text="You will be paid on the usual 15th of the month payment date, once your timesheet has been checked" />
+          <Bullet text="If your agreement says something is owed back to Active School, such as training costs (Section 16), we will explain it to you in writing first. You will have the chance to talk it through before anything is invoiced or deducted" />
+
+          <SubHeading text="18.5 Confidentiality — While You Work With Us and After You Leave" />
+          <p className="text-sm text-gray-700">In your role you see information that is not public. Keep it that way.</p>
           {[
-            { area: 'Session structure', what: 'Run a clear warm-up and cool-down. Keep the session simple and well-structured.' },
-            { area: 'Managing numbers', what: 'Use stations or circuits. Keep children rotating rather than waiting in lines.' },
-            { area: 'Energy management', what: 'Keep children moving. Whole-class activities work better than small-group coaching when alone.' },
-            { area: 'Boundaries', what: 'Set clear rules at the start. Reinforce routines consistently throughout.' },
-            { area: 'Skill level', what: 'Do not attempt to teach advanced skills alone. Focus on fundamentals and enjoyment.' },
-            { area: 'Safety', what: 'If at any point the session feels unsafe, simplify the activity immediately. Never continue if you feel it is beyond your control.' },
+            { situation: 'Children and families', action: 'Names, medical and allergy details, safeguarding information, contact details, photos' },
+            { situation: 'Schools', action: 'Staff contacts, relationships, what we have agreed with them, which schools we are talking to' },
+            { situation: 'The business', action: 'Pricing, pay rates, plans, school and coach lists, how we run things' },
           ].map(row => (
-            <div key={row.area} className="bg-[#f4f6f9] rounded-xl px-3 py-2.5 flex flex-col gap-0.5">
-              <p className="text-xs font-bold text-[#1a3a6b]">{row.area}</p>
-              <p className="text-xs text-gray-600 leading-snug">{row.what}</p>
+            <div key={row.situation} className="bg-[#f4f6f9] rounded-xl px-3 py-2.5 flex flex-col gap-1">
+              <p className="text-xs font-bold text-[#1a3a6b]">{row.situation}</p>
+              <p className="text-xs text-gray-600 leading-snug">{row.action}</p>
             </div>
           ))}
-          <Warn text="If a session becomes unsafe and cannot be managed alone, stop the activity, bring children to a seated position, and call your Senior Lead immediately. Do not continue under unsafe conditions." />
-          <SubHeading text="18.2 Safeguarding When Lone Working" />
-          <Bullet text="Never be alone with a single child in a closed or isolated space" />
-          <Bullet text="If you need to deal with an individual concern, ensure the rest of the group is visible and in a safe, supervised position" />
-          <Bullet text="If a child needs to leave the hall (e.g. toilet), follow the school's procedure — do not leave the group unsupervised" />
-          <Bullet text="If you have a safeguarding concern, follow the process in Section 13 — staffing levels do not change this" />
-          <SubHeading text="18.3 If Your Class Is Busier Than Normal" />
-          <Bullet text="Use group challenges and whole-class activities rather than individual coaching" />
-          <Bullet text="Rotate stations rather than running queues — keep everyone moving" />
-          <Bullet text="Keep instructions short and repeat them clearly" />
-          <Bullet text="Praise effort and behaviour, not just skill — this keeps the energy positive" />
-          <Bullet text="Build in short water breaks to reset the group's focus" />
-          <Bullet text="Use the children's names — it builds connection and keeps attention" />
-          <Note text="Children respond best to calm, confident leadership. If you stay calm, they stay calm. Your energy sets the tone for the session." />
-          <SubHeading text="18.4 What Good Looks Like in a Difficult Session" />
-          <Bullet text="Children are safe" />
-          <Bullet text="Children are engaged" />
-          <Bullet text="Children leave happy" />
-          <Bullet text="You leave knowing you did your best" />
-          <SubHeading text="18.5 When to Ask for Help" />
-          <Bullet text="You feel overwhelmed before or during a session" />
-          <Bullet text="Class numbers are significantly higher than expected" />
-          <Bullet text="You have a safeguarding concern you are unsure how to handle" />
-          <Bullet text="You feel the session cannot be run safely with the current staffing" />
-          <Bullet text="You need additional equipment, support, or guidance" />
-          <Info text="You are trusted. You are supported. You are not expected to carry this alone. Raising a concern early is always the right call." />
+          <Bullet text="Information about children and families is protected by data protection law. You must never use or share it after you leave. This applies to everyone, always" />
+          <Bullet text="Your confidentiality duties about business information continue after you leave, as set out in your agreement and the law" />
+          <Bullet text="If you are not sure whether something is confidential, treat it as confidential and ask" />
+          <Bullet text="Day-to-day confidentiality rules are in Section 11.4" />
+
+          <SubHeading text="18.6 ASO and UKAG Materials" />
+          <p className="text-sm text-gray-700">The UKAG Awards Framework, session plans, lesson structures, training and CPD materials, app content, templates, documents, processes and branding belong to Active School and UKAG.</p>
+          <Bullet text="Use them only for your ASO work" />
+          <Bullet text="Don't copy, share, sell or use them for another business or club, while you work with us or after you leave" />
+          <Bullet text="When you leave, return or delete any copies you hold" />
+          <Bullet text="Your own general coaching skills and experience are yours. Nothing here stops you using them" />
+
+          <SubHeading text="18.7 Other Work and Conflicts of Interest" />
+          <p className="text-sm text-gray-700">Lots of our coaches study, have other jobs or coach elsewhere, and that's fine. Your agreement lets you work elsewhere as long as it doesn't create a conflict of interest with Active School.</p>
+          <p className="text-sm font-semibold text-gray-700 pt-1">Tell us first</p>
+          <p className="text-sm text-gray-700">Tell the Operations Manager before you start, or as soon as you know, if you:</p>
+          <Bullet text="Coach for, or run, another gymnastics or children's activity business, club or camp" />
+          <Bullet text="Are asked to run or help with a club at a school where Active School works, or is in talks with" />
+          <Bullet text="Have a family or money link to a competitor or to one of our suppliers" />
+          <Bullet text="Are involved in anything else that might look like a conflict" />
+          <p className="text-sm text-gray-700">Telling us doesn't mean you will be stopped. Most situations can be worked out. We will talk it through and confirm the outcome in writing.</p>
+          <p className="text-sm font-semibold text-gray-700 pt-1">What counts as a direct conflict</p>
+          <p className="text-sm text-gray-700">While you work with us, these are not acceptable:</p>
+          <Bullet text="Approaching our schools, or schools we are talking to, to set up or move a club to you or another provider" />
+          <Bullet text="Encouraging parents to move their children to another provider" />
+          <Bullet text="Encouraging other coaches to leave Active School to work for a competitor" />
+          <Bullet text="Using ASO contacts, pricing, customer details or school relationships for your own or someone else's gain" />
+          <p className="text-sm font-semibold text-gray-700 pt-1">After you leave</p>
+          <p className="text-sm text-gray-700">You are free to keep coaching. The only limits on your work after you leave are those written in your own signed agreement. Your confidentiality and data protection duties carry on, and you must never use our confidential information, customer data or materials (Sections 18.5 and 18.6).</p>
+
+          <SubHeading text="18.8 If Something Goes Wrong" />
+          <Bullet text="If we have a concern, we will talk to you first" />
+          <Bullet text="Misusing children's or families' information is a data breach. We may have to report it to the Information Commissioner's Office" />
+          <Bullet text="Serious or deliberate misuse of confidential information or materials may lead to your agreement being ended and, where necessary, legal action" />
+          <Bullet text="If someone asks you to do something in this section that feels wrong, such as sharing a school contact list, say no and tell the Operations Manager" />
         </Section>
 
         {/* Quick Reference Card */}
         <Section icon={BookOpen} title="Quick Reference Card" subtitle="What to do when things happen">
           {[
             { s: "I'm sick and can't attend", a: 'Call or voice note your Lead Coach before 9am' },
-            { s: "I can't reach my Lead Coach", a: 'Call the Senior Lead directly — do not wait' },
-            { s: 'A child says something worrying', a: 'Listen. Don\'t promise confidentiality. Report to Lead Coach → Senior Lead → DSL same day' },
-            { s: "A child isn't collected after 15 mins", a: 'Stay with child. Check register. Call parent. If no answer → Senior Lead' },
-            { s: 'A child has a medical reaction', a: 'Use epi-pen if prescribed. Call 999. Call Senior Lead. Call parent. Log it.' },
-            { s: 'Someone tries to collect a child not their own', a: 'Do not release the child. Stay calm. Call Senior Lead immediately. Log it.' },
+            { s: "I can't reach my Lead Coach", a: 'Call your Area Lead directly — do not wait' },
+            { s: "I can't reach my Area Lead", a: 'Call your backup Area Lead — do not wait' },
+            { s: 'A child says something worrying', a: 'Listen. Don\'t promise confidentiality. Report to Lead Coach → Area Lead → DSL same day' },
+            { s: "A child isn't collected after 15 mins", a: 'Stay with child. Check register. Call parent. If no answer → Area Lead immediately' },
+            { s: 'A child has a medical reaction', a: 'Use epi-pen if prescribed. Call 999. Call Area Lead. Call parent. Log it.' },
+            { s: 'Someone tries to collect a child not their own', a: 'Do not release the child. Stay calm. Call Area Lead immediately. Log it.' },
             { s: 'A parent makes a complaint', a: 'Thank them. Refer to Lead Coach or the Operations Manager. Do not make promises.' },
-            { s: 'Equipment is damaged or unsafe', a: 'Do not use it. Report to Senior Lead before the session starts.' },
+            { s: 'Equipment is damaged or unsafe', a: 'Do not use it. Report to Area Lead before the session starts.' },
             { s: 'Snack situation is unclear', a: 'Default to no snacks in the hall. Always the safer option.' },
             { s: 'I have a pay query', a: 'Email accounts@activeschool.org.uk — do not use WhatsApp' },
-            { s: 'I want to progress my coaching', a: 'Speak to your Senior Lead about the UKAG pathway' },
-            { s: 'A child arrives not on the register', a: 'Do not turn them away. Call Senior Lead. Record everything.' },
-            { s: 'Something unsafe in the venue', a: 'Do not start the session. Call Senior Lead immediately.' },
+            { s: 'I want to progress my coaching', a: 'Speak to your Area Lead about the UKAG pathway' },
+            { s: 'A child arrives not on the register', a: 'Do not turn them away. Call Area Lead. Record everything.' },
+            { s: 'Something unsafe in the venue', a: 'Do not start the session. Call Area Lead immediately.' },
+            { s: 'I want to leave', a: 'Email operations@activeschool.org.uk and copy your Area Lead. See Section 18' },
+            { s: 'I have been offered other coaching or club work', a: 'Tell the Operations Manager before you agree. See Section 18.7' },
+            { s: 'Someone asks me for school, parent or ASO information', a: 'Don\'t share it. Tell the Operations Manager' },
           ].map(row => <QRRow key={row.s} situation={row.s} action={row.a} />)}
         </Section>
 
         {/* Key Contacts */}
         <Section icon={Phone} title="Key Contacts">
           <div className="flex flex-col gap-2 pt-2">
-            <ContactCard role="Operations Manager" contact="info@activeschool.org.uk" />
+            <ContactCard role="Area Lead and backup Area Lead" contact="See your area contact sheet" />
+            <ContactCard role="Operations Manager" contact="operations@activeschool.org.uk" />
             <ContactCard role="Safeguarding DSL" contact="safeguarding@activeschool.org.uk" />
             <ContactCard role="Accounts & Pay" contact="accounts@activeschool.org.uk" />
-            <ContactCard role="Operations Director" contact="ops@activeschool.org.uk" />
-            <ContactCard role="National Safeguarding Lead" contact="07814 899151" />
+            <ContactCard role="General enquiries" contact="info@activeschool.org.uk" />
+            <ContactCard role="Parent & school phone line" contact="07488 892596" />
             <ContactCard role="Emergency Services" contact="999" />
           </div>
         </Section>
@@ -769,7 +781,8 @@ export function HandbookPage() {
           <Bullet text="You have read and understood this handbook in full" />
           <Bullet text="You agree to work in line with all policies and standards contained within it" />
           <Bullet text="You understand your role and the escalation chain above you" />
-          <Bullet text="You will ask your Lead Coach or Senior Lead if you are ever unsure about anything" />
+          <Bullet text="You understand your responsibilities on confidentiality, ASO materials, conflicts of interest and leaving (Section 18)" />
+          <Bullet text="You will ask your Lead Coach or Area Lead if you are ever unsure about anything" />
           <Info text="This declaration is captured as part of your onboarding checklist in the app (Section 3) — there's nothing further to sign separately." />
         </Section>
 
@@ -777,7 +790,7 @@ export function HandbookPage() {
         <div className="bg-[#1a3a6b] rounded-2xl px-4 py-5 text-center mt-2">
           <p className="text-white font-bold">Thank you for being part of Active School Org.</p>
           <p className="text-white/60 text-sm mt-1 leading-relaxed">Together we build safer, stronger, and more inspiring environments for young people through sport.</p>
-          <p className="text-white/40 text-xs mt-3">Version 2.0 · September 2026 · Confidential — For Coaches Only</p>
+          <p className="text-white/40 text-xs mt-3">Version 2.2 · December 2026 · Confidential — For Coaches Only</p>
         </div>
 
       </div>
