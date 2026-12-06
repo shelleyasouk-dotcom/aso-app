@@ -281,13 +281,13 @@ export default function App() {
             </ProtectedRoute>
           } />
           <Route path="/termly-review" element={
-            <ProtectedRoute allowedRoles={['lead_coach', 'senior_lead_coach']}><LeadCoachReviewPage /></ProtectedRoute>
+            <ProtectedRoute allowedRoles={['lead_coach', 'senior_lead_coach', 'area_lead', 'operations_manager', 'director']}><LeadCoachReviewPage /></ProtectedRoute>
           } />
           <Route path="/termly-review/:id" element={
-            <ProtectedRoute allowedRoles={['lead_coach', 'senior_lead_coach']}><MyReviewDetailPage /></ProtectedRoute>
+            <ProtectedRoute allowedRoles={['lead_coach', 'senior_lead_coach', 'area_lead', 'operations_manager', 'director']}><MyReviewDetailPage /></ProtectedRoute>
           } />
           <Route path="/my-reviews" element={
-            <ProtectedRoute allowedRoles={['lead_coach', 'senior_lead_coach']}><MyReviewsPage /></ProtectedRoute>
+            <ProtectedRoute allowedRoles={['lead_coach', 'senior_lead_coach', 'area_lead', 'operations_manager', 'director']}><MyReviewsPage /></ProtectedRoute>
           } />
           <Route path="/admin/lead-coach-reviews" element={
             <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead']}>
