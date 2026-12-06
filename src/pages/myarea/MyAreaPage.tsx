@@ -25,6 +25,7 @@ import {
   BarChart2,
   ListChecks,
   Wallet,
+  ClipboardList,
 } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import { Layout } from '../../components/layout/Layout'
@@ -119,6 +120,7 @@ export function MyAreaPage() {
     { label: 'School Coaches', description: 'Staff at your schools', icon: CalendarCheck, path: '/sessions', color: 'bg-teal-50 text-teal-700' },
     { label: 'Incident Reports', description: 'Log accidents & incidents', icon: ShieldAlert, path: '/incidents', color: 'bg-red-50 text-red-700' },
     ...(role === 'lead_coach' || role === 'senior_lead_coach' ? [{ label: 'Staff Timesheets', description: 'View your team\'s hours', icon: Users, path: '/timesheets', color: 'bg-purple-50 text-purple-800' }] : []),
+    { label: 'Termly Review', description: 'Your check-in with management', icon: ClipboardList, path: '/my-reviews', color: 'bg-cyan-50 text-cyan-700' },
   ]
 
   const seniorLeadTiles: Tile[] = [
@@ -134,6 +136,7 @@ export function MyAreaPage() {
     { label: 'Staff Timesheets', description: 'View your team\'s hours', icon: Users, path: '/timesheets', color: 'bg-purple-50 text-purple-800' },
     { label: 'Lesson Plans Admin', description: 'Manage plans & CPD content', icon: GraduationCap, path: '/admin/lesson-plans', color: 'bg-indigo-50 text-indigo-700' },
     { label: 'Coach Onboarding', description: 'Track coach induction progress', icon: ListChecks, path: '/admin/onboarding', color: 'bg-emerald-50 text-emerald-700' },
+    { label: 'Termly Review', description: 'Your check-in with management', icon: ClipboardList, path: '/my-reviews', color: 'bg-cyan-50 text-cyan-700' },
   ]
 
   const operationsAssistantTiles: Tile[] = [

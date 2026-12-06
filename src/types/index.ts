@@ -755,3 +755,62 @@ export interface SchoolInfoForm {
   additional_info: string | null
   created_at: string
 }
+
+// ─── Lead Coach Termly Review ───────────────────────────────────────────────
+
+export type LeadCoachReviewStatus = 'draft' | 'submitted'
+
+export interface LeadCoachReview {
+  id: string
+  coach_id: string
+  academic_year: string
+  semester_number: number
+  status: LeadCoachReviewStatus
+  section_experience: Record<string, unknown>
+  section_team: Record<string, unknown>
+  section_development: Record<string, unknown>
+  section_curriculum: Record<string, unknown>
+  section_safety: Record<string, unknown>
+  section_relationships: Record<string, unknown>
+  section_management: Record<string, unknown>
+  section_app: Record<string, unknown>
+  section_retention: Record<string, unknown>
+  section_development2: Record<string, unknown>
+  section_feedback: Record<string, unknown>
+  flag_safety_concern: boolean
+  flag_low_confidence: boolean
+  flag_considering_leaving: boolean
+  flag_wants_meeting: boolean
+  submitted_at: string | null
+  created_at: string
+  updated_at: string
+  coach?: Pick<Profile, 'id' | 'full_name' | 'area'>
+}
+
+export interface LeadCoachReviewSchool {
+  id: string
+  review_id: string
+  school_id: string
+  answers: Record<string, unknown>
+  created_at: string
+  school?: Pick<School, 'id' | 'name' | 'area'>
+}
+
+export type LeadCoachReviewActionStatus = 'open' | 'in_progress' | 'done'
+
+export interface LeadCoachReviewAction {
+  id: string
+  review_id: string | null
+  concern: string
+  agreed_action: string | null
+  responsible_id: string | null
+  responsible_text: string | null
+  target_date: string | null
+  follow_up_date: string | null
+  status: LeadCoachReviewActionStatus
+  confidential_notes: string | null
+  created_by: string | null
+  created_at: string
+  updated_at: string
+  responsible?: Pick<Profile, 'id' | 'full_name'>
+}

@@ -151,6 +151,13 @@ export function AdminPage() {
               path: '/admin/dbs-compliance',
               color: 'bg-rose-50 text-rose-700',
             },
+            {
+              label: 'Lead Coach Reviews',
+              description: 'Termly review submissions and follow-up actions',
+              icon: ClipboardList,
+              path: '/admin/lead-coach-reviews',
+              color: 'bg-cyan-50 text-cyan-700',
+            },
           ]}
         />
 

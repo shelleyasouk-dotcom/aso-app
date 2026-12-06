@@ -32,6 +32,11 @@ import { ViewRegisterPage } from './pages/registers/ViewRegisterPage'
 import { ImportRegisterPage } from './pages/registers/ImportRegisterPage'
 import { StaffAdminPage } from './pages/admin/StaffAdminPage'
 import { DBSCompliancePage } from './pages/admin/DBSCompliancePage'
+import { LeadCoachReviewPage } from './pages/reviews/LeadCoachReviewPage'
+import { MyReviewsPage } from './pages/reviews/MyReviewsPage'
+import { MyReviewDetailPage } from './pages/reviews/MyReviewDetailPage'
+import { LeadCoachReviewsAdminPage } from './pages/reviews/LeadCoachReviewsAdminPage'
+import { LeadCoachReviewAdminDetailPage } from './pages/reviews/LeadCoachReviewAdminDetailPage'
 import { ChildrenAdminPage } from './pages/admin/ChildrenAdminPage'
 import { AreaSchoolsPage } from './pages/admin/AreaSchoolsPage'
 import { AnnouncementsAdminPage } from './pages/admin/AnnouncementsAdminPage'
@@ -273,6 +278,25 @@ export default function App() {
           <Route path="/admin/dbs-compliance" element={
             <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead']}>
               <DBSCompliancePage />
+            </ProtectedRoute>
+          } />
+          <Route path="/termly-review" element={
+            <ProtectedRoute allowedRoles={['lead_coach', 'senior_lead_coach']}><LeadCoachReviewPage /></ProtectedRoute>
+          } />
+          <Route path="/termly-review/:id" element={
+            <ProtectedRoute allowedRoles={['lead_coach', 'senior_lead_coach']}><MyReviewDetailPage /></ProtectedRoute>
+          } />
+          <Route path="/my-reviews" element={
+            <ProtectedRoute allowedRoles={['lead_coach', 'senior_lead_coach']}><MyReviewsPage /></ProtectedRoute>
+          } />
+          <Route path="/admin/lead-coach-reviews" element={
+            <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead']}>
+              <LeadCoachReviewsAdminPage />
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/lead-coach-reviews/:id" element={
+            <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead']}>
+              <LeadCoachReviewAdminDetailPage />
             </ProtectedRoute>
           } />
           <Route path="/admin/staff" element={
