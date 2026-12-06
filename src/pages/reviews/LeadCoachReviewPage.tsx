@@ -94,6 +94,10 @@ export function LeadCoachReviewPage() {
 
   const current = steps[step]
 
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [step])
+
   async function saveDraft(markSubmitted = false) {
     if (!profile || !term) return
     setSaving(true)
