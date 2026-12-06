@@ -222,7 +222,7 @@ export function LeadCoachReviewPage() {
             </div>
             <p className="text-sm text-gray-700 whitespace-pre-line leading-relaxed">{INTRO_TEXT}</p>
             <p className="text-xs text-gray-400 mt-3">Takes about 10 minutes. You can save your progress and come back later.</p>
-            <p className="text-sm font-semibold text-gray-700 mt-3">{profile.full_name}{schools.length > 0 && ` · ${schools.map(s => s.name).join(', ')}`}</p>
+            <p className="text-sm font-semibold text-gray-700 mt-3">{profile.full_name}</p>
           </Card>
         )}
 
