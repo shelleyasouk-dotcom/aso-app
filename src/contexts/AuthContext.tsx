@@ -30,16 +30,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       else setLoading(false)
     })
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       setSession(session)
       setUser(session?.user ?? null)
-      if (session?.user) {
-        setLoading(true)
-        fetchProfile(session.user.id)
-      } else {
+
+      if (!session?.user) {
         setProfile(null)
         setLoading(false)
+        return
       }
+
+      // Supabase silently refreshes the session (and fires this event) every
+      // time the tab regains focus/visibility. Treating that like a fresh
+      // sign-in forced every page back into a loading state — which, via
+      // ProtectedRoute, unmounted whatever the user was doing and reset it.
+      // Only a real sign-in or a different user should trigger a reload.
+      if (event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') return
+
+      setLoading(true)
+      fetchProfile(session.user.id)
     })
 
 
