@@ -40,7 +40,7 @@ export function LeadCoachReviewsAdminPage() {
   useEffect(() => {
     async function load() {
       const [{ data: coachData }, { data: reviewData }, { data: schoolData }, { data: reviewSchools }] = await Promise.all([
-        supabase.from('profiles').select('*').eq('role', 'lead_coach').eq('is_archived', false),
+        supabase.from('profiles').select('*').in('role', ['lead_coach', 'senior_lead_coach']).eq('is_archived', false),
         supabase.from('lead_coach_reviews').select('*, coach:profiles!coach_id(id, full_name, area)').order('submitted_at', { ascending: false }),
         supabase.from('schools').select('id, name, area'),
         supabase.from('lead_coach_review_schools').select('review_id, school_id'),
