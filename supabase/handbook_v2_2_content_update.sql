@@ -53,8 +53,10 @@ VALUES (
 ON CONFLICT DO NOTHING;
 
 -- ── Notify staff right now (one-off nudge; the in-app banner/badge is the lasting flag) ──
+-- related_id is a uuid column, so it can't hold a content key — the content
+-- is identified by a dedicated notification type instead.
 
 INSERT INTO public.notifications (user_id, title, body, type, related_id, read)
-SELECT id, 'Coach Handbook updated to v2.2', 'Role renamed to Area Lead, new clock-in requirement, and updated safeguarding and leaving/confidentiality guidance — open the handbook to see what''s changed.', 'content_update', 'handbook', false
+SELECT id, 'Coach Handbook updated to v2.2', 'Role renamed to Area Lead, new clock-in requirement, and updated safeguarding and leaving/confidentiality guidance — open the handbook to see what''s changed.', 'content_update_handbook', NULL, false
 FROM public.profiles
 WHERE role IN ('director', 'operations_manager', 'operations_assistant', 'area_lead', 'senior_lead_coach', 'lead_coach', 'assistant_coach', 'junior_coach', 'outreach_worker', 'marketing_assistant', 'media_tech');

@@ -47,13 +47,15 @@ INSERT INTO public.content_updates (content_key, version, summary) VALUES
 ON CONFLICT DO NOTHING;
 
 -- ── Notify staff right now (one-off nudge; the in-app banner/badge is the lasting flag) ──
+-- related_id is a uuid column, so it can't hold a content key — the content
+-- is identified by a dedicated notification type instead.
 
 INSERT INTO public.notifications (user_id, title, body, type, related_id, read)
-SELECT id, 'Coach Handbook updated to v2.0', 'New allergy/anaphylaxis training requirements and safeguarding updates — open the handbook to see what''s changed.', 'content_update', 'handbook', false
+SELECT id, 'Coach Handbook updated to v2.0', 'New allergy/anaphylaxis training requirements and safeguarding updates — open the handbook to see what''s changed.', 'content_update_handbook', NULL, false
 FROM public.profiles
 WHERE role IN ('director', 'operations_manager', 'operations_assistant', 'area_lead', 'senior_lead_coach', 'lead_coach', 'assistant_coach', 'junior_coach', 'outreach_worker', 'marketing_assistant', 'media_tech');
 
 INSERT INTO public.notifications (user_id, title, body, type, related_id, read)
-SELECT id, 'New content in your Leadership Course', 'Module 8: Representing the Business has been added — open the course to complete it.', 'content_update', 'leadership_course', false
+SELECT id, 'New content in your Leadership Course', 'Module 8: Representing the Business has been added — open the course to complete it.', 'content_update_course', NULL, false
 FROM public.profiles
 WHERE role = 'lead_coach';
