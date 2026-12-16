@@ -858,7 +858,12 @@ export function CoachProfilePage() {
                 </div>
                 <div className="mt-3 pt-3 border-t border-white/20 flex items-center justify-between">
                   <p className="text-[10px] text-white/50 font-semibold">Active Schools Organisation</p>
-                  <p className="text-[10px] text-white/50">Verified ✓</p>
+                  <button
+                    onClick={() => navigate(isOwnProfile ? '/course/leadership/certificate' : `/course/leadership/certificate/${targetId}`)}
+                    className="flex items-center gap-1 text-[10px] text-white/80 font-semibold bg-white/10 px-2 py-1 rounded-lg"
+                  >
+                    <Download size={11} /> Download
+                  </button>
                 </div>
               </div>
             )}
@@ -878,7 +883,12 @@ export function CoachProfilePage() {
                 </div>
                 <div className="mt-3 pt-3 border-t border-white/20 flex items-center justify-between">
                   <p className="text-[10px] text-white/50 font-semibold">Active Schools Organisation</p>
-                  <p className="text-[10px] text-white/50">Verified ✓</p>
+                  <button
+                    onClick={() => navigate(isOwnProfile ? '/course/anaphylaxis/certificate' : `/course/anaphylaxis/certificate/${targetId}`)}
+                    className="flex items-center gap-1 text-[10px] text-white/80 font-semibold bg-white/10 px-2 py-1 rounded-lg"
+                  >
+                    <Download size={11} /> Download
+                  </button>
                 </div>
               </div>
             )}
@@ -898,12 +908,21 @@ export function CoachProfilePage() {
                   <div className="grid grid-cols-2 gap-2">
                     {apparatusCerts.map(cert => {
                       const meta = APPARATUS_META[cert.course_id] ?? { emoji: '📋', label: cert.course_title, gradient: 'from-gray-600 to-gray-700' }
+                      const downloadable = ['floor', 'bars', 'beam', 'vault'].includes(cert.course_id)
                       return (
                         <div key={cert.course_id} className={`bg-gradient-to-br ${meta.gradient} rounded-2xl p-3 text-white`}>
                           <div className="text-2xl mb-1">{meta.emoji}</div>
                           <p className="text-[10px] font-extrabold uppercase tracking-widest text-white/60 mb-0.5">Certificate</p>
                           <p className="font-bold text-xs leading-tight">{meta.label}</p>
                           <p className="text-white/50 text-[10px] mt-1">{new Date(cert.completed_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                          {downloadable && (
+                            <button
+                              onClick={() => navigate(isOwnProfile ? `/course/apparatus/${cert.course_id}/certificate` : `/course/apparatus/${cert.course_id}/certificate/${targetId}`)}
+                              className="flex items-center gap-1 text-[10px] text-white/80 font-semibold bg-white/10 px-2 py-1 rounded-lg mt-2"
+                            >
+                              <Download size={11} /> Download
+                            </button>
+                          )}
                         </div>
                       )
                     })}

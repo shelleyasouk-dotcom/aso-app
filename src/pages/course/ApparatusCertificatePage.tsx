@@ -33,29 +33,44 @@ const APPARATUS_MODULES: Record<string, string[]> = {
   ],
 }
 
+const MANAGEMENT_ROLES = ['director', 'operations_manager', 'area_lead']
+
 export function ApparatusCertificatePage() {
-  const { courseSlug } = useParams<{ courseSlug: string }>()
+  const { courseSlug, userId } = useParams<{ courseSlug: string; userId?: string }>()
   const { profile } = useAuth()
   const navigate = useNavigate()
   const certRef = useRef<HTMLDivElement>(null)
   const [cert, setCert] = useState<{ completed_at: string } | null>(null)
+  const [subjectName, setSubjectName] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [downloading, setDownloading] = useState(false)
 
   const course = APPARATUS_CPD_COURSES.find(c => c.slug === courseSlug) ?? null
+  const canViewOther = !!profile && MANAGEMENT_ROLES.includes(profile.role)
+  const subjectId = userId && canViewOther ? userId : profile?.id
 
   useEffect(() => {
-    if (!profile || !course) return
-    supabase.from('course_certificates')
-      .select('completed_at')
-      .eq('user_id', profile.id)
-      .eq('course_id', course.id)
-      .maybeSingle()
-      .then(({ data }) => { setCert(data); setLoading(false) })
-  }, [profile, course])
+    if (!profile || !course || !subjectId) return
+    if (userId && !canViewOther) { navigate('/dashboard', { replace: true }); return }
+
+    Promise.all([
+      subjectId === profile.id
+        ? Promise.resolve({ data: { full_name: profile.full_name } })
+        : supabase.from('profiles').select('full_name').eq('id', subjectId).single(),
+      supabase.from('course_certificates')
+        .select('completed_at')
+        .eq('user_id', subjectId)
+        .eq('course_id', course.id)
+        .maybeSingle(),
+    ]).then(([{ data: subjectData }, { data: certData }]) => {
+      setSubjectName(subjectData?.full_name ?? null)
+      setCert(certData)
+      setLoading(false)
+    })
+  }, [profile, course, subjectId, userId, canViewOther, navigate])
 
   async function handleDownload() {
-    if (!certRef.current || !profile || !course) return
+    if (!certRef.current || !subjectName || !course) return
     setDownloading(true)
     try {
       const html2canvas = (await import('html2canvas')).default
@@ -76,7 +91,7 @@ export function ApparatusCertificatePage() {
       const y = Math.max(10, (pageH - imgH) / 2)
       pdf.addImage(imgData, 'PNG', 10, y, imgW, imgH)
 
-      const safeName = profile.full_name.replace(/\s+/g, '_')
+      const safeName = subjectName.replace(/\s+/g, '_')
       const safeTitle = course.title.replace(/\s+/g, '_')
       const fileName = `ASO_${safeTitle}_Certificate_${safeName}.pdf`
       const blob = pdf.output('blob')
@@ -132,10 +147,14 @@ export function ApparatusCertificatePage() {
         <div className="flex flex-col items-center justify-center px-6 py-16 gap-4 text-center">
           <Award size={40} className="text-gray-300" />
           <p className="font-bold text-gray-600">No certificate found</p>
-          <p className="text-sm text-gray-400">Complete all modules of {course.title} to earn your certificate.</p>
-          <button onClick={() => navigate(`/course/apparatus/${courseSlug}`)} className="text-sm text-[#1a3a6b] font-semibold">
-            Go to course →
-          </button>
+          <p className="text-sm text-gray-400">
+            {userId ? `This coach hasn't completed ${course.title} yet.` : `Complete all modules of ${course.title} to earn your certificate.`}
+          </p>
+          {!userId && (
+            <button onClick={() => navigate(`/course/apparatus/${courseSlug}`)} className="text-sm text-[#1a3a6b] font-semibold">
+              Go to course →
+            </button>
+          )}
         </div>
       </Layout>
     )
@@ -199,7 +218,7 @@ export function ApparatusCertificatePage() {
               This is to certify that
             </p>
             <p style={{ fontSize: '22px', fontWeight: 700, color: '#111827', margin: '0 0 6px', borderBottom: '2px solid #e5e7eb', paddingBottom: '12px', display: 'inline-block', minWidth: '240px' }}>
-              {profile?.full_name}
+              {subjectName}
             </p>
 
             <p style={{ fontSize: '13px', color: '#6b7280', fontFamily: 'sans-serif', margin: '14px 0 4px' }}>

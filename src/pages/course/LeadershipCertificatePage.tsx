@@ -1,30 +1,47 @@
 import { useState, useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { Award, Download, Share2, Loader2 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../contexts/AuthContext'
 import { Layout } from '../../components/layout/Layout'
 
+const MANAGEMENT_ROLES = ['director', 'operations_manager', 'area_lead']
+
 export function LeadershipCertificatePage() {
   const { profile } = useAuth()
+  const { userId } = useParams<{ userId?: string }>()
   const navigate = useNavigate()
   const certRef = useRef<HTMLDivElement>(null)
   const [cert, setCert] = useState<{ completed_at: string } | null>(null)
+  const [subjectName, setSubjectName] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [downloading, setDownloading] = useState(false)
 
+  const canViewOther = !!profile && MANAGEMENT_ROLES.includes(profile.role)
+  const subjectId = userId && canViewOther ? userId : profile?.id
+
   useEffect(() => {
-    if (!profile) return
-    supabase.from('course_certificates')
-      .select('completed_at')
-      .eq('user_id', profile.id)
-      .eq('course_id', 'leadership_v1')
-      .maybeSingle()
-      .then(({ data }) => { setCert(data); setLoading(false) })
-  }, [profile])
+    if (!profile || !subjectId) return
+    if (userId && !canViewOther) { navigate('/dashboard', { replace: true }); return }
+
+    Promise.all([
+      subjectId === profile.id
+        ? Promise.resolve({ data: { full_name: profile.full_name } })
+        : supabase.from('profiles').select('full_name').eq('id', subjectId).single(),
+      supabase.from('course_certificates')
+        .select('completed_at')
+        .eq('user_id', subjectId)
+        .eq('course_id', 'leadership_v1')
+        .maybeSingle(),
+    ]).then(([{ data: subjectData }, { data: certData }]) => {
+      setSubjectName(subjectData?.full_name ?? null)
+      setCert(certData)
+      setLoading(false)
+    })
+  }, [profile, subjectId, userId, canViewOther, navigate])
 
   async function handleDownload() {
-    if (!certRef.current || !profile) return
+    if (!certRef.current || !subjectName) return
     setDownloading(true)
     try {
       const html2canvas = (await import('html2canvas')).default
@@ -45,7 +62,7 @@ export function LeadershipCertificatePage() {
       const y = Math.max(10, (pageH - imgH) / 2)
       pdf.addImage(imgData, 'PNG', 10, y, imgW, imgH)
 
-      const fileName = `ASO_Leadership_Certificate_${profile.full_name.replace(/\s+/g, '_')}.pdf`
+      const fileName = `ASO_Leadership_Certificate_${subjectName.replace(/\s+/g, '_')}.pdf`
       const blob = pdf.output('blob')
 
       // 1. Native share sheet
@@ -91,10 +108,14 @@ export function LeadershipCertificatePage() {
         <div className="flex flex-col items-center justify-center px-6 py-16 gap-4 text-center">
           <Award size={40} className="text-gray-300" />
           <p className="font-bold text-gray-600">No certificate found</p>
-          <p className="text-sm text-gray-400">Complete all modules of the Leadership Programme to earn your certificate.</p>
-          <button onClick={() => navigate('/course/leadership')} className="text-sm text-[#1a3a6b] font-semibold">
-            Go to course →
-          </button>
+          <p className="text-sm text-gray-400">
+            {userId ? 'This coach hasn\'t completed the Leadership Programme yet.' : 'Complete all modules of the Leadership Programme to earn your certificate.'}
+          </p>
+          {!userId && (
+            <button onClick={() => navigate('/course/leadership')} className="text-sm text-[#1a3a6b] font-semibold">
+              Go to course →
+            </button>
+          )}
         </div>
       </Layout>
     )
@@ -157,7 +178,7 @@ export function LeadershipCertificatePage() {
               This is to certify that
             </p>
             <p style={{ fontSize: '22px', fontWeight: 700, color: '#111827', margin: '0 0 6px', borderBottom: '2px solid #e5e7eb', paddingBottom: '12px', display: 'inline-block', minWidth: '240px' }}>
-              {profile?.full_name}
+              {subjectName}
             </p>
 
             <p style={{ fontSize: '13px', color: '#6b7280', fontFamily: 'sans-serif', margin: '14px 0 4px' }}>

@@ -601,6 +601,9 @@ export default function App() {
           {/* Anaphylaxis mandatory training */}
           <Route path="/course/anaphylaxis" element={<ProtectedRoute><AnaphylaxisCoursePage /></ProtectedRoute>} />
           <Route path="/course/anaphylaxis/certificate" element={<ProtectedRoute><AnaphylaxisCertificatePage /></ProtectedRoute>} />
+          <Route path="/course/anaphylaxis/certificate/:userId" element={
+            <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead']}><AnaphylaxisCertificatePage /></ProtectedRoute>
+          } />
           <Route path="/course/anaphylaxis/:moduleId" element={<ProtectedRoute><CourseModulePage /></ProtectedRoute>} />
 
           {/* Leadership course — lead coaches and above only */}
@@ -614,6 +617,11 @@ export default function App() {
               <LeadershipCertificatePage />
             </ProtectedRoute>
           } />
+          <Route path="/course/leadership/certificate/:userId" element={
+            <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead']}>
+              <LeadershipCertificatePage />
+            </ProtectedRoute>
+          } />
           <Route path="/course/leadership/:moduleId" element={
             <ProtectedRoute allowedRoles={['lead_coach', 'senior_lead_coach', 'area_lead', 'director', 'operations_manager']}>
               <CourseModulePage />
@@ -624,6 +632,9 @@ export default function App() {
           <Route path="/course/apparatus" element={<ProtectedRoute><ApparatusCpdHubPage /></ProtectedRoute>} />
           <Route path="/course/apparatus/:courseSlug" element={<ProtectedRoute><ApparatusCourseDetailPage /></ProtectedRoute>} />
           <Route path="/course/apparatus/:courseSlug/certificate" element={<ProtectedRoute><ApparatusCertificatePage /></ProtectedRoute>} />
+          <Route path="/course/apparatus/:courseSlug/certificate/:userId" element={
+            <ProtectedRoute allowedRoles={['director', 'operations_manager', 'area_lead']}><ApparatusCertificatePage /></ProtectedRoute>
+          } />
           <Route path="/course/apparatus/:courseSlug/:moduleId" element={<ProtectedRoute><CourseModulePage /></ProtectedRoute>} />
           <Route path="/course/area-lead" element={<ProtectedRoute><AreaLeadCoursePage /></ProtectedRoute>} />
           <Route path="/course/area-lead/:moduleId" element={<ProtectedRoute><CourseModulePage /></ProtectedRoute>} />
