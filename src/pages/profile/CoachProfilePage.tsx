@@ -9,6 +9,7 @@ import { Card } from '../../components/ui/Card'
 import { Input, Select } from '../../components/ui/Input'
 import { ROLE_LABELS } from '../../lib/roles'
 import { useLocalDraft } from '../../hooks/useLocalDraft'
+import { ReferenceChecksSection } from './ReferenceChecksSection'
 import type { Profile, CoachCertificate, StaffDocument, OnboardingDocCategory, StaffPersonal, StaffEmployment, ContractType, PayFrequency } from '../../types'
 
 function fileToBase64(file: File): Promise<string> {
@@ -612,11 +613,13 @@ export function CoachProfilePage() {
     setConfirmDeleteDocId(null)
   }
 
-  const validTabs = ['id', 'compliance', 'details', 'contract', 'documents'] as const
+  const validTabs = ['id', 'compliance', 'details', 'contract', 'documents', 'references'] as const
   const tabParam = new URLSearchParams(location.search).get('tab')
-  const [activeTab, setActiveTab] = useState<'id' | 'compliance' | 'details' | 'contract' | 'documents'>(
+  const [activeTab, setActiveTab] = useState<'id' | 'compliance' | 'details' | 'contract' | 'documents' | 'references'>(
     validTabs.includes(tabParam as typeof validTabs[number]) ? (tabParam as typeof validTabs[number]) : 'id'
   )
+
+  const canSeeReferences = !isOwnProfile && (viewer?.role === 'director' || viewer?.role === 'operations_manager' || viewer?.role === 'area_lead')
 
   const TABS: { key: typeof activeTab; label: string }[] = [
     { key: 'id',          label: 'ID Card' },
@@ -624,6 +627,7 @@ export function CoachProfilePage() {
     { key: 'details',     label: 'My Details' },
     { key: 'contract',    label: 'Contract' },
     { key: 'documents',   label: 'Documents' },
+    ...(canSeeReferences ? [{ key: 'references' as const, label: 'References' }] : []),
   ]
 
   if (!subject) return (
@@ -1020,6 +1024,11 @@ export function CoachProfilePage() {
               <EmploymentSection staffId={targetId} isDirector={viewer?.role === 'director'} viewerId={viewer?.id ?? ''} />
             )}
           </>
+        )}
+
+        {/* ── TAB: REFERENCES ── */}
+        {activeTab === 'references' && canSeeReferences && targetId && (
+          <ReferenceChecksSection staffId={targetId} />
         )}
 
         {/* ── TAB: CONTRACT ── */}

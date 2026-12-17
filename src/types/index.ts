@@ -814,3 +814,20 @@ export interface LeadCoachReviewAction {
   updated_at: string
   responsible?: Pick<Profile, 'id' | 'full_name'>
 }
+
+export type ReferenceCheckStatus = 'pending' | 'completed'
+
+export interface ReferenceCheck {
+  id: string
+  staff_id: string
+  token: string
+  referee_name: string
+  referee_relationship: string | null
+  referee_email: string | null
+  referee_phone: string | null
+  status: ReferenceCheckStatus
+  answers: Record<string, unknown>
+  created_by: string | null
+  created_at: string
+  completed_at: string | null
+}

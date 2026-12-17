@@ -37,6 +37,7 @@ import { MyReviewsPage } from './pages/reviews/MyReviewsPage'
 import { MyReviewDetailPage } from './pages/reviews/MyReviewDetailPage'
 import { LeadCoachReviewsAdminPage } from './pages/reviews/LeadCoachReviewsAdminPage'
 import { LeadCoachReviewAdminDetailPage } from './pages/reviews/LeadCoachReviewAdminDetailPage'
+import { ReferenceCheckPublicPage } from './pages/reference/ReferenceCheckPublicPage'
 import { ChildrenAdminPage } from './pages/admin/ChildrenAdminPage'
 import { AreaSchoolsPage } from './pages/admin/AreaSchoolsPage'
 import { AnnouncementsAdminPage } from './pages/admin/AnnouncementsAdminPage'
@@ -161,6 +162,7 @@ export default function App() {
           {/* Public */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route path="/reference/:token" element={<ReferenceCheckPublicPage />} />
           {/* Community home — public landing page */}
           <Route path="/home" element={<PortalHomePage />} />
           {/* Root: intercept Supabase recovery tokens, then send guests to /home */}
